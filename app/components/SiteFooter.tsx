@@ -1,0 +1,6 @@
+import Link from "next/link";
+import { ArrowUpRight, ArrowUp } from "lucide-react";
+
+export function SiteFooter() {
+  return <footer className="site-footer"><div className="container"><div className="site-footer__top"><div><span className="eyebrow">JS FUEL / ENERGY IN MOTION</span><h2>FUEL THE<br /><em>NEXT MOVE.</em></h2></div><Link className="footer-top" href="#top" aria-label="Back to top"><ArrowUp size={25} /></Link></div><div className="site-footer__grid"><div className="footer-brand">JS<span>/</span>FUEL<p>Petrol · Diesel · CNG · Auto LPG</p></div><div><span className="footer-label">EXPLORE</span><Link href="/about">About JS Fuel</Link><Link href="/fuels">Our fuels</Link><Link href="/experience">The experience</Link><Link href="/contact">Contact</Link></div><div><span className="footer-label">FUEL RANGE</span><Link href="/fuels#petrol">Petrol</Link><Link href="/fuels#diesel">Diesel</Link><Link href="/fuels#cng">CNG</Link><Link href="/fuels#lpg">Auto LPG</Link></div><div><span className="footer-label">CONNECT</span><Link className="footer-connect" href="/contact">Start a conversation <ArrowUpRight size={18} /></Link><p>Contact details will be added when confirmed by JS Fuel.</p></div></div><div className="site-footer__bottom"><span>© 2026 JS FUEL. ALL RIGHTS RESERVED.</span><span>ENERGY THAT MOVES WITH YOU.</span></div></div></footer>;
+}
