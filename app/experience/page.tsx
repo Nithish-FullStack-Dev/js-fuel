@@ -1,16 +1,99 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "../components/PageHero";
 import { StationHotspots } from "../components/StationHotspots";
-
+import {
+  ButtonLink,
+  SectionLabel,
+  display,
+  muted,
+  section,
+} from "../components/ui";
 export const metadata: Metadata = { title: "The Experience" };
 export default function ExperiencePage() {
-  return <main id="top"><PageHero variant="experience" label="03 / THE EXPERIENCE" title="A BETTER" accent="STOP." description="A coordinated station concept that puts choice, clarity and movement at the centre of the forecourt." image="/images/editorial/station-at-dusk.webp" alt="Contemporary fuel station at dusk" />
-    <section className="section-pad"><div className="container inner-intro"><span className="eyebrow">THE FORECOURT</span><div className="inner-intro__text"><p>Every detail has a role in the journey through a station. The canopy announces the stop; the forecourt guides movement; the dispenser makes the final choice clear.</p><small>These visuals represent the JS Fuel station concept. Site photography should be replaced with approved photographs of actual locations when available.</small></div></div></section>
-    <StationHotspots />
-    <section className="feature-band" id="dispenser"><Image src="/images/editorial/dispenser-architecture.webp" alt="Dispenser area beneath station canopy" fill sizes="100vw" /><div className="container"><span className="eyebrow">01 / AT THE PUMP</span><h2 className="display-heading">CHOICE<br /><em>MADE CLEAR.</em></h2><p>The existing JS Fuel dispenser designs show the fuel options with a consistent branded interface.</p><Link className="button button--primary" href="/fuels">Explore fuel choices <ArrowUpRight size={18} /></Link></div></section>
-    <section className="section-pad"><div className="container experience-columns"><article><span>02 / STATION IDENTITY</span><h2>Familiar from first sight.</h2><p>Canopy, dispenser and wayfinding elements work together to create a recognisable visual experience.</p></article><article><span>03 / ONWARD MOVEMENT</span><h2>Built around the journey.</h2><p>The station concept keeps the focus on straightforward fueling and a confident return to the road.</p></article></div></section>
-  </main>;
+  return (
+    <main id="top">
+      <PageHero
+        label="03 / THE EXPERIENCE"
+        title="A BETTER"
+        accent="STOP."
+        description="A coordinated station concept that puts choice and clarity at the centre of the forecourt."
+        image="/images/editorial/station-at-dusk.webp"
+        alt="Fuel station concept at dusk"
+      />
+      <section className={section}>
+        <div className="site-container grid gap-8 md:grid-cols-[1fr_2fr]">
+          <span className="text-xs font-bold uppercase tracking-widest text-primary">
+            The forecourt
+          </span>
+          <div>
+            <p className="font-heading text-[clamp(1.8rem,3vw,3.5rem)] leading-snug tracking-tight">
+              Every detail has a role: the canopy announces the stop, the
+              forecourt guides movement, and the dispenser makes choice clear.
+            </p>
+            <p className={muted + " mt-8"}>
+              These visuals represent the station concept. They should be
+              replaced with approved photography of actual locations when
+              available.
+            </p>
+          </div>
+        </div>
+      </section>
+      <StationHotspots />
+      <section
+        id="dispenser"
+        className="relative isolate scroll-mt-20 py-section"
+      >
+        <Image
+          src="/images/editorial/dispenser-architecture.webp"
+          alt="Fuel dispenser area beneath the canopy"
+          fill
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/95 to-background/35" />
+        <div className="site-container">
+          <SectionLabel>At the pump</SectionLabel>
+          <h2 className={display + " mb-8"}>
+            CHOICE
+            <br />
+            <em className="not-italic text-primary">MADE CLEAR.</em>
+          </h2>
+          <p className="mb-10 max-w-lg leading-relaxed">
+            The dispenser concept presents the fuel options within a consistent
+            branded interface.
+          </p>
+          <ButtonLink href="/fuels">Explore fuel choices</ButtonLink>
+        </div>
+      </section>
+      <section className={section}>
+        <div className="site-container grid gap-12 md:grid-cols-2">
+          <article className="border-t border-border pt-5">
+            <span className="text-xs font-bold uppercase tracking-widest text-primary">
+              02 / Station identity
+            </span>
+            <h2 className="mt-8 font-heading text-4xl font-semibold tracking-tight">
+              Familiar from first sight.
+            </h2>
+            <p className={muted + " mt-6"}>
+              Canopy, dispenser and wayfinding elements form one recognisable
+              visual experience.
+            </p>
+          </article>
+          <article className="border-t border-border pt-5">
+            <span className="text-xs font-bold uppercase tracking-widest text-primary">
+              03 / Onward movement
+            </span>
+            <h2 className="mt-8 font-heading text-4xl font-semibold tracking-tight">
+              Built around the journey.
+            </h2>
+            <p className={muted + " mt-6"}>
+              The concept keeps the focus on straightforward fueling and a
+              confident return to the road.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+  );
 }

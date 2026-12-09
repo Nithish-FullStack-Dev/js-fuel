@@ -1,14 +1,88 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "../components/PageHero";
-
+import {
+  ButtonLink,
+  SectionLabel,
+  display,
+  muted,
+  section,
+} from "../components/ui";
 export const metadata: Metadata = { title: "About" };
 export default function AboutPage() {
-  return <main id="top"><PageHero variant="about" label="01 / ABOUT JS FUEL" title="ENERGY WITH" accent="DIRECTION." description="A recognisable forecourt experience built around the fuel choices people use every day." image="/images/editorial/distribution-truck.webp" alt="Fuel transportation truck beside industrial storage tanks" />
-    <section className="section-pad"><div className="container inner-intro"><span className="eyebrow">THE JS FUEL IDEA</span><div className="inner-intro__text"><p>Movement matters. JS Fuel presents four familiar fuel choices within one clear station identity, bringing the everyday stop into sharper focus.</p><small>The existing JS Fuel concept includes Petrol, Diesel, CNG and Auto LPG, along with a coordinated canopy and dispenser design. This site expresses that identity through a new visual language.</small></div></div></section>
-    <section className="feature-band"><Image src="/images/editorial/station-at-dusk.webp" alt="Fuel station at dusk" fill sizes="100vw" /><div className="container"><span className="eyebrow">ONE IDENTITY / FOUR CHOICES</span><h2 className="display-heading">CLEAR AT<br /><em>EVERY TURN.</em></h2><p>From the approach to the pump, a cohesive visual system helps each part of the forecourt feel connected.</p><Link className="button button--primary" href="/experience">See the experience <ArrowUpRight size={18} /></Link></div></section>
-    <section className="principles section-pad"><div className="container"><div className="section-topline"><span className="eyebrow">OUR APPROACH</span><span>THE DETAILS THAT MATTER</span></div><div className="principles__list"><article><span>01</span><h3>Choice</h3><p>Four fuel types in one range.</p><ArrowUpRight /></article><article><span>02</span><h3>Clarity</h3><p>Easy-to-read product and forecourt cues.</p><ArrowUpRight /></article><article><span>03</span><h3>Continuity</h3><p>One connected JS Fuel visual identity.</p><ArrowUpRight /></article></div></div></section>
-  </main>;
+  return (
+    <main id="top">
+      <PageHero
+        label="01 / ABOUT JS FUEL"
+        title="ENERGY WITH"
+        accent="DIRECTION."
+        description="A station concept built around four fuel choices and a clear visual identity."
+        image="/images/editorial/distribution-truck.webp"
+        alt="Fuel distribution truck and industrial storage"
+      />
+      <section className={section}>
+        <div className="site-container grid gap-10 md:grid-cols-[1fr_2fr]">
+          <span className="text-xs font-bold uppercase tracking-widest text-primary">
+            The idea
+          </span>
+          <div>
+            <p className="font-heading text-[clamp(1.8rem,3vw,3.5rem)] leading-snug tracking-tight">
+              Movement matters. Four familiar fuel choices belong within one
+              straightforward station experience.
+            </p>
+            <p className={muted + " mt-8 max-w-2xl"}>
+              The existing concept includes petrol, diesel, CNG and Auto LPG
+              alongside a coordinated canopy and dispenser design. These visuals
+              present that concept; approved images of operating locations
+              should replace them when available.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className="relative isolate py-section">
+        <Image
+          src="/images/editorial/station-at-dusk.webp"
+          alt="Station concept at dusk"
+          fill
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-background/75" />
+        <div className="site-container">
+          <SectionLabel>One identity / four choices</SectionLabel>
+          <h2 className={display + " mb-10"}>
+            CLEAR AT
+            <br />
+            <em className="not-italic text-primary">EVERY TURN.</em>
+          </h2>
+          <p className="mb-10 max-w-lg leading-relaxed">
+            A cohesive visual system connects the approach, canopy and
+            dispenser.
+          </p>
+          <ButtonLink href="/experience">See the experience</ButtonLink>
+        </div>
+      </section>
+      <section className={section + " bg-surface"}>
+        <div className="site-container">
+          <SectionLabel>Our approach</SectionLabel>
+          <div className="border-t border-border">
+            {[
+              ["01", "Choice", "Four fuel types in one range."],
+              ["02", "Clarity", "Readable product and forecourt cues."],
+              ["03", "Continuity", "One connected station visual identity."],
+            ].map(([n, title, copy]) => (
+              <article
+                key={n}
+                className="grid gap-4 border-b border-border py-8 sm:grid-cols-[5rem_1fr_1fr]"
+              >
+                <span className="text-sm text-primary">{n}</span>
+                <h3 className="font-heading text-3xl font-semibold">{title}</h3>
+                <p className={muted}>{copy}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }

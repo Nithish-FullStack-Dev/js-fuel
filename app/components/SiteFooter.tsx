@@ -1,6 +1,93 @@
 import Link from "next/link";
-import { ArrowUpRight, ArrowUp } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { display, eyebrow } from "./ui";
 
 export function SiteFooter() {
-  return <footer className="site-footer"><div className="container"><div className="site-footer__top"><div><span className="eyebrow">JS FUEL / ENERGY IN MOTION</span><h2>FUEL THE<br /><em>NEXT MOVE.</em></h2></div><Link className="footer-top" href="#top" aria-label="Back to top"><ArrowUp size={25} /></Link></div><div className="site-footer__grid"><div className="footer-brand">JS<span>/</span>FUEL<p>Petrol · Diesel · CNG · Auto LPG</p></div><div><span className="footer-label">EXPLORE</span><Link href="/about">About JS Fuel</Link><Link href="/fuels">Our fuels</Link><Link href="/experience">The experience</Link><Link href="/contact">Contact</Link></div><div><span className="footer-label">FUEL RANGE</span><Link href="/fuels#petrol">Petrol</Link><Link href="/fuels#diesel">Diesel</Link><Link href="/fuels#cng">CNG</Link><Link href="/fuels#lpg">Auto LPG</Link></div><div><span className="footer-label">CONNECT</span><Link className="footer-connect" href="/contact">Start a conversation <ArrowUpRight size={18} /></Link><p>Contact details will be added when confirmed by JS Fuel.</p></div></div><div className="site-footer__bottom"><span>© 2026 JS FUEL. ALL RIGHTS RESERVED.</span><span>ENERGY THAT MOVES WITH YOU.</span></div></div></footer>;
+  return (
+    <footer className="bg-surface px-gutter pt-20 text-foreground">
+      <div className="site-container">
+        <div className="flex items-start justify-between gap-6 border-b border-border pb-16">
+          <div>
+            <span className={eyebrow}>Keep moving</span>
+            <h2 className={display + " mt-6"}>
+              FUEL THE
+              <br />
+              <em className="not-italic text-primary">NEXT MOVE.</em>
+            </h2>
+          </div>
+          <a
+            href="#top"
+            aria-label="Back to top"
+            className="grid size-12 shrink-0 place-items-center border border-border transition-colors hover:border-primary hover:text-primary"
+          >
+            <ArrowUp size={20} />
+          </a>
+        </div>
+        <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <p className="font-heading text-xl font-bold tracking-[-.07em]">
+              <span className="text-primary">JS/</span>FUEL
+            </p>
+            <p className="mt-4 max-w-55 text-sm leading-relaxed text-muted-foreground">
+              Petrol · Diesel · CNG · Auto LPG
+            </p>
+          </div>
+          <div>
+            <h3 className={eyebrow}>Explore</h3>
+            <div className="mt-6 grid gap-3 text-sm">
+              {[
+                ["About", "/about"],
+                ["Fuels", "/fuels"],
+                ["Experience", "/experience"],
+                ["Contact", "/contact"],
+              ].map(([label, href]) => (
+                <Link
+                  className="w-fit transition-colors hover:text-primary"
+                  key={href}
+                  href={href}
+                >
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3 className={eyebrow}>Fuel range</h3>
+            <div className="mt-6 grid gap-3 text-sm">
+              {[
+                ["Petrol", "petrol"],
+                ["Diesel", "diesel"],
+                ["CNG", "cng"],
+                ["Auto LPG", "lpg"],
+              ].map(([label, id]) => (
+                <Link
+                  className="w-fit transition-colors hover:text-primary"
+                  key={id}
+                  href={"/fuels#" + id}
+                >
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3 className={eyebrow}>Enquiries</h3>
+            <Link
+              href="/contact"
+              className="mt-6 inline-flex items-center gap-2 border-b border-primary pb-2 text-sm text-primary"
+            >
+              Start a conversation <ArrowUpRight size={16} />
+            </Link>
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+              Direct contact details will be listed when verified.
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap justify-between gap-3 border-t border-border py-6 text-[.65rem] uppercase tracking-widest text-muted-foreground">
+          <span>© JS Fuel</span>
+          <span>Station concept and fuel range</span>
+        </div>
+      </div>
+    </footer>
+  );
 }

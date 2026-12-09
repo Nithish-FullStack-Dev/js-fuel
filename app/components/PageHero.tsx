@@ -1,5 +1,46 @@
 import Image from "next/image";
+import { display, eyebrow } from "./ui";
 
-export function PageHero({ label, title, accent, description, image, alt, variant = "default" }: { label: string; title: string; accent: string; description: string; image: string; alt: string; variant?: "default" | "about" | "fuels" | "experience" | "contact" }) {
-  return <section className={"page-hero page-hero--" + variant}><div className="page-hero__media"><Image src={image} alt={alt} fill priority sizes="(max-width: 800px) 100vw, 70vw" /></div><div className="container page-hero__content"><span className="eyebrow">{label}</span><h1 className="display-heading">{title}<br /><em>{accent}</em></h1><p>{description}</p></div><div className="page-hero__vertical" aria-hidden="true">JS FUEL / ENERGY IN MOTION</div></section>;
+type Props = {
+  label: string;
+  title: string;
+  accent: string;
+  description: string;
+  image: string;
+  alt: string;
+};
+export function PageHero({
+  label,
+  title,
+  accent,
+  description,
+  image,
+  alt,
+}: Props) {
+  return (
+    <section className="relative isolate flex min-h-[min(740px,90svh)] items-end bg-surface pt-36 pb-16 sm:pb-24">
+      <Image
+        src={image}
+        alt={alt}
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/75 to-background/25" />
+      <div className="site-container">
+        <span className={eyebrow}>{label}</span>
+        <h1
+          className={
+            display + " mt-8 max-w-6xl break-words text-[clamp(3rem,9vw,9rem)]"
+          }
+        >
+          {title}
+          <br />
+          <em className="not-italic text-primary">{accent}</em>
+        </h1>
+        <p className="mt-8 max-w-xl text-lead leading-relaxed">{description}</p>
+      </div>
+    </section>
+  );
 }
