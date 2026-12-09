@@ -147,12 +147,12 @@ export function SiteHeader() {
             : "pointer-events-none -translate-y-full opacity-0"
         }`}
       >
-        <div className="site-container flex min-h-full flex-col justify-center py-4">
+        <div className="site-container flex min-h-full flex-col md:justify-center py-4">
           <p className="mb-6 border-b border-border pb-4 text-xs font-semibold uppercase tracking-widest text-primary">
             Navigation
           </p>
 
-          <div>
+          <div className="flex flex-col gap-5">
             {links.map((link, index) => (
               <Link
                 key={link.href}

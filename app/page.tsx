@@ -61,15 +61,18 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <ImageReveal className="relative mt-20 aspect-[16/9] min-h-72">
+
+          <ImageReveal className="relative md:mt-10 w-full overflow-hidden aspect-[4/3] sm:mt-14 sm:aspect-[4/3] md:mt-16 md:aspect-[16/9] lg:mt-20 lg:aspect-[21/9]">
             <Image
               src={truck}
               alt="Fuel distribution truck in an industrial setting"
               fill
-              sizes="100vw"
-              className="object-cover"
+              priority={false}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 100vw"
+              className="object-contain object-center"
             />
           </ImageReveal>
+
           <p className="mt-3 text-right text-[.65rem] uppercase tracking-widest text-muted-foreground">
             Movement / distribution
           </p>
