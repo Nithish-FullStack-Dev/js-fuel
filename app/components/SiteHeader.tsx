@@ -89,7 +89,7 @@ export function SiteHeader() {
             href="/"
             aria-label="JS Fuel home"
             onClick={() => setOpen(false)}
-            className="shrink-0 font-heading text-2xl font-bold tracking-[-0.07em] text-foreground"
+            className="shrink-0 font-heading text-brand font-bold tracking-[-0.07em] text-foreground"
           >
             <Image
               src="/images/logo-white.png"
@@ -110,7 +110,7 @@ export function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
-                className={`group relative py-3 text-xs font-semibold uppercase tracking-widest transition-colors duration-300 hover:text-primary ${
+                className={`group relative py-3 text-nav font-semibold uppercase tracking-widest transition-colors duration-300 hover:text-primary ${
                   pathname === link.href ? "text-primary" : "text-foreground"
                 }`}
               >
@@ -130,7 +130,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-4">
             <Link
               href="/contact"
-              className="group hidden items-center gap-2 border border-primary px-5 py-3 text-xs font-semibold uppercase tracking-widest text-primary transition-colors duration-300 hover:bg-primary hover:text-background lg:flex"
+              className="group hidden items-center gap-2 border border-primary px-5 py-3 text-button font-semibold uppercase tracking-widest text-primary transition-colors duration-300 hover:bg-primary hover:text-background lg:flex"
             >
               Enquire
               <ArrowUpRight
@@ -179,7 +179,7 @@ export function SiteHeader() {
         }`}
       >
         <div className="site-container flex min-h-full flex-col py-3">
-          <p className="mb-3 border-b border-border pb-3 text-[10px] font-semibold uppercase tracking-widest text-primary">
+          <p className="mb-3 border-b border-border pb-3 text-eyebrow font-semibold uppercase tracking-widest text-primary">
             Navigation
           </p>
 
@@ -201,12 +201,12 @@ export function SiteHeader() {
                     : "translate-y-5 opacity-0 ease-in"
                 }`}
               >
-                <span className="w-5 shrink-0 text-[10px] text-primary">
+                <span className="w-5 shrink-0 text-caption text-primary">
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
                 <span
-                  className={`min-w-0 flex-1 font-heading text-[clamp(1.5rem,6vw,2.5rem)] leading-[1.15] font-semibold tracking-[-0.05em] uppercase transition-colors duration-300 group-hover:text-primary ${
+                  className={`min-w-0 flex-1 font-heading text-menu leading-[1.15] font-semibold tracking-[-0.05em] uppercase transition-colors duration-300 group-hover:text-primary ${
                     pathname === link.href ? "text-primary" : "text-foreground"
                   }`}
                 >
@@ -224,7 +224,7 @@ export function SiteHeader() {
             style={{
               transitionDelay: open ? "300ms" : "0ms",
             }}
-            className={`mt-5 flex items-center justify-between border border-primary px-4 py-3 text-xs font-semibold uppercase tracking-widest text-primary transition-[transform,opacity,background-color,color] duration-[400ms] hover:bg-primary hover:text-background motion-reduce:transition-none ${
+            className={`mt-5 flex items-center justify-between border border-primary px-4 py-3 text-button font-semibold uppercase tracking-widest text-primary transition-[transform,opacity,background-color,color] duration-[400ms] hover:bg-primary hover:text-background motion-reduce:transition-none ${
               open
                 ? "translate-y-0 opacity-100 ease-out"
                 : "translate-y-5 opacity-0 ease-in"
@@ -234,7 +234,7 @@ export function SiteHeader() {
             <ArrowUpRight size={16} />
           </Link>
 
-          <div className="mt-auto flex items-center justify-between gap-2 pt-5 text-[9px] tracking-widest text-muted-foreground uppercase">
+          <div className="mt-auto flex items-center justify-between gap-2 pt-5 text-caption tracking-widest text-muted-foreground uppercase">
             <span>JS Fuel</span>
             <span>Fueling every journey</span>
           </div>

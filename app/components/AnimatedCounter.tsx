@@ -31,7 +31,7 @@ export function AnimatedCounter({ end }: { end: number }) {
   return (
     <strong
       ref={ref}
-      className="font-heading text-[clamp(4rem,10vw,10rem)] font-semibold leading-none tracking-[-.08em] text-primary"
+      className="font-heading text-counter font-semibold leading-none tracking-[-.08em] text-primary"
     >
       {String(value).padStart(2, "0")}
     </strong>

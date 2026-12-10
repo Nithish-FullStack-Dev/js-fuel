@@ -373,11 +373,11 @@ export function FuelShowcase() {
       <div className="relative lg:sticky lg:top-0 lg:flex lg:min-h-svh lg:flex-col lg:justify-center">
         <div className="site-container w-full py-12 lg:py-10">
           <div className="mb-8 flex items-center justify-between border-t border-border pt-4">
-            <span className="text-xs font-bold uppercase tracking-[0.2em]">
+            <span className="text-meta font-bold uppercase tracking-[0.2em]">
               The Fuel Range
             </span>
 
-            <span className="font-heading text-sm font-semibold tabular-nums text-primary">
+            <span className="font-heading text-label font-semibold tabular-nums text-primary">
               0{active + 1}
               <span className="mx-2 text-muted-foreground">/</span>
               04
@@ -424,12 +424,12 @@ export function FuelShowcase() {
 
               <div className="pointer-events-none absolute bottom-5 left-5 z-10 flex items-center gap-3 sm:bottom-7 sm:left-7">
                 <span className="h-[2px] w-8 bg-primary" />
-                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white drop-shadow-md">
+                <span className="text-caption font-semibold uppercase tracking-[0.2em] text-white drop-shadow-md">
                   JS Fuel Collection
                 </span>
               </div>
 
-              <div className="pointer-events-none absolute right-5 top-5 z-10 rounded-full border border-white/25 bg-black/20 px-3 py-2 text-[10px] font-medium uppercase tracking-widest text-white backdrop-blur-md">
+              <div className="pointer-events-none absolute right-5 top-5 z-10 rounded-full border border-white/25 bg-black/20 px-3 py-2 text-caption font-medium uppercase tracking-widest text-white backdrop-blur-md">
                 Fuel 0{active + 1}
               </div>
             </div>
@@ -457,21 +457,21 @@ export function FuelShowcase() {
                     >
                       <span
                         data-reveal
-                        className="text-xs font-medium uppercase tracking-widest text-muted-foreground"
+                        className="text-meta font-medium uppercase tracking-widest text-muted-foreground"
                       >
                         0{index + 1} / Four choices
                       </span>
 
                       <h3
                         data-reveal
-                        className="mt-4 break-words font-heading text-[clamp(3.5rem,6vw,7rem)] font-semibold leading-[1.05] tracking-[-0.06em]"
+                        className="mt-4 break-words font-heading text-fuel-name font-semibold leading-[1.05] tracking-[-0.06em]"
                       >
                         {fuel.name}
                       </h3>
 
                       <p
                         data-reveal
-                        className="my-7 max-w-sm text-sm leading-relaxed text-muted-foreground sm:text-base"
+                        className="my-7 max-w-sm text-description leading-relaxed text-muted-foreground"
                       >
                         {fuel.detail}
                       </p>
@@ -526,16 +526,16 @@ export function FuelShowcase() {
                       />
 
                       <span className="relative z-10 block">
-                        <span className="mr-3 text-xs text-muted-foreground">
+                        <span className="mr-3 text-meta text-muted-foreground">
                           0{index + 1}
                         </span>
 
-                        <span className="font-heading text-base font-semibold sm:text-lg">
+                        <span className="font-heading text-heading-h4 font-semibold">
                           {fuel.name}
                         </span>
                       </span>
 
-                      <small className="relative z-10 mt-2 block pl-6 text-[0.7rem] leading-relaxed text-muted-foreground">
+                      <small className="relative z-10 mt-2 block pl-6 text-description leading-relaxed text-muted-foreground">
                         {fuel.line}
                       </small>
                     </button>

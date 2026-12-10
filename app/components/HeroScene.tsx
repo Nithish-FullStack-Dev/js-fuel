@@ -17,7 +17,9 @@ function HeroLine({
 }) {
   return (
     <span
-      className={"masked-line block w-fit " + (accent ? "text-primary" : "")}
+      className={`masked-line block w-fit overflow-hidden whitespace-nowrap px-[0.06em] py-[0.08em] -mx-[0.06em] -my-[0.08em] ${
+        accent ? "text-primary" : ""
+      }`}
       aria-hidden="true"
     >
       {Array.from(text).map((character, index) => (
@@ -91,7 +93,7 @@ export function HeroScene() {
         <h1
           ref={title}
           id="hero-title"
-          className="max-w-[95vw] font-heading text-[clamp(2.75rem,9.3vw,11rem)] font-semibold uppercase leading-[1.07] tracking-[-.075em]"
+          className="w-full max-w-full font-heading text-hero font-semibold uppercase leading-[1.12] tracking-[-0.025em]"
           aria-label="The power behind every mile"
         >
           <HeroLine text="THE POWER" />
@@ -99,14 +101,14 @@ export function HeroScene() {
           <HeroLine text="EVERY MILE." accent />
         </h1>
         <div className="mt-10 flex flex-wrap items-end justify-between gap-8">
-          <p className="max-w-md text-lead leading-relaxed">
+          <p className="max-w-md text-description leading-relaxed">
             Petrol, diesel, CNG and Auto LPG in one considered forecourt
             concept.
           </p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href="/fuels">Explore the fuels</ButtonLink>
             <Link
-              className="inline-flex min-h-13 items-center gap-6 border border-foreground px-5 py-3 text-[.7rem] font-bold uppercase tracking-widest transition-colors hover:bg-foreground hover:text-background"
+              className="inline-flex min-h-13 items-center gap-6 border border-foreground px-5 py-3 text-button font-bold uppercase tracking-widest transition-colors hover:bg-foreground hover:text-background"
               href="/experience"
             >
               The experience <ArrowUpRight size={18} />
@@ -116,7 +118,7 @@ export function HeroScene() {
       </div>
       <a
         href="#introduction"
-        className="absolute bottom-7 left-gutter hidden items-center gap-3 text-[.65rem] font-bold uppercase tracking-widest sm:flex"
+        className="absolute bottom-7 left-gutter hidden items-center gap-3 text-caption font-bold uppercase tracking-widest sm:flex"
       >
         Scroll to explore <ArrowDown size={16} />
       </a>

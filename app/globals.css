@@ -16,15 +16,56 @@
   --color-button-foreground: var(--brand-button-foreground);
   --font-heading: var(--heading-family);
   --font-body: var(--body-family);
-  --text-display: clamp(3.3rem, 9vw, 10rem);
-  --text-section: clamp(2.65rem, 7vw, 7.5rem);
-  --text-lead: clamp(1.1rem, 2vw, 1.65rem);
   --radius-card: 0.25rem;
   --spacing-gutter: clamp(1.25rem, 4vw, 5rem);
   --spacing-section: clamp(5rem, 9vw, 9rem);
 }
 
 :root {
+  --font-size-description-mobile: 1rem;
+  --font-size-description-desktop: 1.125rem;
+  --font-size-heading-h1-mobile: clamp(3rem, 9vw, 9rem);
+  --font-size-heading-h1-desktop: clamp(3rem, 9vw, 9rem);
+  --font-size-heading-h2-mobile: clamp(2.65rem, 7vw, 7.5rem);
+  --font-size-heading-h2-desktop: clamp(2.65rem, 7vw, 7.5rem);
+  --font-size-heading-h3-mobile: clamp(1.5rem, 3vw, 3rem);
+  --font-size-heading-h3-desktop: clamp(1.5rem, 3vw, 3rem);
+  --font-size-heading-h4-mobile: 1.125rem;
+  --font-size-heading-h4-desktop: 1.5rem;
+  --font-size-subheading-mobile: clamp(1.8rem, 3vw, 3.5rem);
+  --font-size-subheading-desktop: clamp(1.8rem, 3vw, 3.5rem);
+  --font-size-label-mobile: 0.875rem;
+  --font-size-label-desktop: 0.875rem;
+  --font-size-eyebrow-mobile: 0.68rem;
+  --font-size-eyebrow-desktop: 0.68rem;
+  --font-size-meta-mobile: 0.75rem;
+  --font-size-meta-desktop: 0.75rem;
+  --font-size-button-mobile: 0.7rem;
+  --font-size-button-desktop: 0.75rem;
+  --font-size-nav-mobile: 0.75rem;
+  --font-size-nav-desktop: 0.75rem;
+  --font-size-caption-mobile: 0.65rem;
+  --font-size-caption-desktop: 0.65rem;
+  --font-size-hero-mobile: clamp(2.75rem, 9.3vw, 11rem);
+  --font-size-hero-desktop: clamp(2.75rem, 9.3vw, 11rem);
+  --font-size-word-mobile: clamp(2.5rem, 6vw, 7rem);
+  --font-size-word-desktop: clamp(2.5rem, 6vw, 7rem);
+  --font-size-feature-mobile: clamp(3.5rem, 9vw, 9rem);
+  --font-size-feature-desktop: clamp(3.5rem, 9vw, 9rem);
+  --font-size-fuel-mobile: clamp(2.8rem, 5vw, 6rem);
+  --font-size-fuel-desktop: clamp(2.8rem, 5vw, 6rem);
+  --font-size-counter-mobile: clamp(4rem, 10vw, 10rem);
+  --font-size-counter-desktop: clamp(4rem, 10vw, 10rem);
+  --font-size-menu-mobile: clamp(1.5rem, 6vw, 2.5rem);
+  --font-size-menu-desktop: clamp(1.5rem, 6vw, 2.5rem);
+  --font-size-brand-mobile: 1.5rem;
+  --font-size-brand-desktop: 1.5rem;
+  --font-size-heading-compact-mobile: 1.875rem;
+  --font-size-heading-compact-desktop: 2.25rem;
+  --font-size-detail-mobile: clamp(2.5rem, 4vw, 4rem);
+  --font-size-detail-desktop: clamp(2.5rem, 4vw, 4rem);
+  --font-size-fuel-name-mobile: clamp(3.5rem, 6vw, 7rem);
+  --font-size-fuel-name-desktop: clamp(3.5rem, 6vw, 7rem);
   --brand-primary: #f28c28;
   --brand-secondary: #30373f;
   --brand-accent: #f28c28;
@@ -41,6 +82,160 @@
   --body-family: "Montserrat", sans-serif;
   --spacing-gutter: clamp(1.25rem, 4vw, 5rem);
   --container-width: 1560px;
+}
+
+@utility text-description {
+  font-size: var(--font-size-description-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-description-desktop);
+  }
+}
+
+@utility text-heading-h1 {
+  font-size: var(--font-size-heading-h1-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-heading-h1-desktop);
+  }
+}
+
+@utility text-heading-h2 {
+  font-size: var(--font-size-heading-h2-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-heading-h2-desktop);
+  }
+}
+
+@utility text-heading-h3 {
+  font-size: var(--font-size-heading-h3-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-heading-h3-desktop);
+  }
+}
+
+@utility text-heading-h4 {
+  font-size: var(--font-size-heading-h4-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-heading-h4-desktop);
+  }
+}
+
+@utility text-subheading {
+  font-size: var(--font-size-subheading-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-subheading-desktop);
+  }
+}
+
+@utility text-label {
+  font-size: var(--font-size-label-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-label-desktop);
+  }
+}
+
+@utility text-eyebrow {
+  font-size: var(--font-size-eyebrow-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-eyebrow-desktop);
+  }
+}
+
+@utility text-meta {
+  font-size: var(--font-size-meta-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-meta-desktop);
+  }
+}
+
+@utility text-button {
+  font-size: var(--font-size-button-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-button-desktop);
+  }
+}
+
+@utility text-nav {
+  font-size: var(--font-size-nav-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-nav-desktop);
+  }
+}
+
+@utility text-caption {
+  font-size: var(--font-size-caption-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-caption-desktop);
+  }
+}
+
+@utility text-hero {
+  font-size: var(--font-size-hero-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-hero-desktop);
+  }
+}
+
+@utility text-word {
+  font-size: var(--font-size-word-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-word-desktop);
+  }
+}
+
+@utility text-feature {
+  font-size: var(--font-size-feature-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-feature-desktop);
+  }
+}
+
+@utility text-fuel {
+  font-size: var(--font-size-fuel-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-fuel-desktop);
+  }
+}
+
+@utility text-counter {
+  font-size: var(--font-size-counter-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-counter-desktop);
+  }
+}
+
+@utility text-menu {
+  font-size: var(--font-size-menu-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-menu-desktop);
+  }
+}
+
+@utility text-brand {
+  font-size: var(--font-size-brand-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-brand-desktop);
+  }
+}
+
+@utility text-heading-compact {
+  font-size: var(--font-size-heading-compact-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-heading-compact-desktop);
+  }
+}
+
+@utility text-detail {
+  font-size: var(--font-size-detail-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-detail-desktop);
+  }
+}
+
+@utility text-fuel-name {
+  font-size: var(--font-size-fuel-name-mobile);
+  @media (min-width: 768px) {
+    font-size: var(--font-size-fuel-name-desktop);
+  }
 }
 
 html {

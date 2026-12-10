@@ -29,8 +29,8 @@ export default function ContactPage() {
               provided.
             </p>
             <div className="mt-10 border-t border-border pt-5">
-              <strong className="text-sm">Contact information pending</strong>
-              <p className={muted + " mt-2 text-sm"}>
+              <strong className="text-description">Contact information pending</strong>
+              <p className={muted + " mt-2"}>
                 Enquiry delivery will be available after a secure endpoint is
                 configured.
               </p>

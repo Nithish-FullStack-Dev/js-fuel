@@ -208,7 +208,7 @@ export function Journey() {
                   onClick={() => select(index)}
                   aria-label={`Show ${stage.title}`}
                   aria-pressed={active === index}
-                  className={`relative z-10 grid size-9 shrink-0 place-items-center rounded-full border text-xs font-bold transition-[background-color,border-color,color,box-shadow,transform] duration-500 ease-out hover:scale-110 ${
+                  className={`relative z-10 grid size-9 shrink-0 place-items-center rounded-full border text-meta font-bold transition-[background-color,border-color,color,box-shadow,transform] duration-500 ease-out hover:scale-110 ${
                     active === index
                       ? "scale-110 border-primary bg-primary text-background shadow-[0_0_20px_rgba(242,140,40,0.3)]"
                       : "border-foreground/60 bg-background text-foreground hover:border-primary hover:text-primary"
@@ -224,17 +224,17 @@ export function Journey() {
                 0{active + 1} / 03 — {stages[active].label}
               </span>
 
-              <h2 className="my-5 font-heading text-[clamp(3.5rem,9vw,9rem)] font-semibold leading-none tracking-[-.07em]">
+              <h2 className="my-5 font-heading text-feature font-semibold leading-none tracking-[-.07em]">
                 {stages[active].title}
               </h2>
 
-              <p className="max-w-md text-lead leading-relaxed">
+              <p className="max-w-md text-description leading-relaxed">
                 {stages[active].text}
               </p>
             </div>
           </div>
 
-          <div className="mt-16 border-t border-foreground/40 pt-5 text-xs uppercase tracking-widest">
+          <div className="mt-16 border-t border-foreground/40 pt-5 text-meta uppercase tracking-widest">
             Explore the journey
             <span className="float-right">0{active + 1} / 03</span>
           </div>

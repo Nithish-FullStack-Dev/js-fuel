@@ -35,7 +35,7 @@ function validate(data: Fields): Errors {
   return errors;
 }
 const input =
-  "mt-2 w-full border border-border bg-background px-4 py-3 text-foreground outline-none transition-[border-color,box-shadow] focus:border-primary focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/70";
+  "mt-2 w-full border border-border bg-background px-4 py-3 text-description text-foreground outline-none transition-[border-color,box-shadow] focus:border-primary focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/70";
 export function ContactForm() {
   const [data, setData] = useState<Fields>(empty);
   const [errors, setErrors] = useState<Errors>({});
@@ -94,7 +94,7 @@ export function ContactForm() {
     type = "text",
     placeholder = "",
   ) => (
-    <label className="block min-w-0 text-sm font-semibold" key={key}>
+    <label className="block min-w-0 text-label font-semibold" key={key}>
       {label}
       {required && <span className="text-primary"> *</span>}
       <input
@@ -109,7 +109,7 @@ export function ContactForm() {
         aria-describedby={errors[key] ? key + "-error" : undefined}
       />
       {errors[key] && (
-        <span id={key + "-error"} className="mt-1 block text-xs text-primary">
+        <span id={key + "-error"} className="mt-1 block text-meta text-primary">
           {errors[key]}
         </span>
       )}
@@ -122,10 +122,10 @@ export function ContactForm() {
       className="min-w-0 border-t border-primary pt-6"
     >
       <span className={eyebrow}>Business enquiry</span>
-      <h3 className="mt-3 font-heading text-3xl font-semibold tracking-tight">
+      <h3 className="mt-3 font-heading text-heading-h3 font-semibold tracking-tight">
         Tell us what you need.
       </h3>
-      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+      <p className="mt-3 text-description leading-relaxed text-muted-foreground">
         Fields marked * are required. Enquiry delivery requires configuration
         before launch.
       </p>
@@ -134,7 +134,7 @@ export function ContactForm() {
         {field("email", "Email address", true, "email", "you@company.com")}
         {field("phone", "Phone number", false, "tel", "Optional")}
         {field("company", "Company", false, "text", "Optional")}
-        <label className="block text-sm font-semibold">
+        <label className="block text-label font-semibold">
           Product or service <span className="text-primary">*</span>
           <select
             className={input}
@@ -155,7 +155,7 @@ export function ContactForm() {
           {errors.interest && (
             <span
               id="interest-error"
-              className="mt-1 block text-xs text-primary"
+              className="mt-1 block text-meta text-primary"
             >
               {errors.interest}
             </span>
@@ -163,7 +163,7 @@ export function ContactForm() {
         </label>
         {field("subject", "Subject", true, "text", "How can we help?")}
       </div>
-      <label className="mt-6 block text-sm font-semibold">
+      <label className="mt-6 block text-label font-semibold">
         Message <span className="text-primary">*</span>
         <textarea
           className={input + " min-h-36 resize-y"}
@@ -176,7 +176,7 @@ export function ContactForm() {
           aria-describedby={errors.message ? "message-error" : undefined}
         />
         {errors.message && (
-          <span id="message-error" className="mt-1 block text-xs text-primary">
+          <span id="message-error" className="mt-1 block text-meta text-primary">
             {errors.message}
           </span>
         )}
@@ -194,7 +194,7 @@ export function ContactForm() {
           role="status"
           aria-live="polite"
           className={
-            "max-w-md text-sm " +
+            "max-w-md text-description " +
             (status?.ok ? "text-foreground" : "text-primary")
           }
         >

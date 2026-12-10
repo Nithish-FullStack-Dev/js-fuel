@@ -26,7 +26,7 @@ export function StationHotspots() {
       <div className="site-container">
         <div className="flex justify-between border-t border-border pt-4">
           <span className={eyebrow}>The station / explore</span>
-          <span className="text-xs uppercase tracking-widest text-muted-foreground">
+          <span className="text-meta uppercase tracking-widest text-muted-foreground">
             Select a detail
           </span>
         </div>
@@ -47,7 +47,7 @@ export function StationHotspots() {
                 aria-label={"Explore " + detail.label}
                 aria-pressed={active === i}
                 className={
-                  "absolute grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-primary text-xs font-bold transition-transform hover:scale-125 sm:size-12 " +
+                  "absolute grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-primary text-meta font-bold transition-transform hover:scale-125 sm:size-12 " +
                   detail.position +
                   (active === i
                     ? " bg-primary text-background"
@@ -60,7 +60,7 @@ export function StationHotspots() {
           </div>
           <div className="border-t-2 border-primary pt-5">
             <span className={eyebrow}>0{active + 1} / 03</span>
-            <h2 className="mt-10 font-heading text-[clamp(2.5rem,4vw,4rem)] font-semibold leading-tight tracking-[-.06em]">
+            <h2 className="mt-10 font-heading text-detail font-semibold leading-tight tracking-[-.06em]">
               {details[active].label}
             </h2>
             <p className="mt-4 max-w-sm leading-relaxed text-muted-foreground">

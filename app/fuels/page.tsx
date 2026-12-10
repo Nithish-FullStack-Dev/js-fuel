@@ -64,17 +64,17 @@ export default function FuelsPage() {
           <div className="mt-10 grid items-start gap-10 lg:grid-cols-[180px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)] xl:gap-12">
             <aside className="hidden lg:sticky lg:top-28 lg:block">
               <div className="border-t border-border pt-6">
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                <span className="text-meta font-bold uppercase tracking-[0.18em] text-primary">
                   Explore our fuels
                 </span>
 
-                <h3 className="mt-4 font-heading text-2xl font-semibold leading-tight">
+                <h3 className="mt-4 font-heading text-heading-h4 font-semibold leading-tight">
                   Find your
                   <br />
                   fuel choice.
                 </h3>
 
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-4 text-description leading-relaxed text-muted-foreground">
                   Discover the four fuel options across the JS Fuel range.
                 </p>
               </div>
@@ -89,16 +89,16 @@ export default function FuelsPage() {
                     href={`#${fuel.id}`}
                     className="group flex items-start gap-3 border-b border-border py-5 transition-colors duration-300 hover:text-primary"
                   >
-                    <span className="pt-1 text-xs font-semibold text-primary">
+                    <span className="pt-1 text-meta font-semibold text-primary">
                       0{index + 1}
                     </span>
 
                     <div className="min-w-0">
-                      <span className="block font-heading text-lg font-semibold transition-transform duration-300 group-hover:translate-x-1">
+                      <span className="block font-heading text-heading-h4 font-semibold transition-transform duration-300 group-hover:translate-x-1">
                         {fuel.name}
                       </span>
 
-                      <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
+                      <span className="mt-1 block text-description leading-relaxed text-muted-foreground">
                         {fuel.tagline}
                       </span>
                     </div>
@@ -108,7 +108,7 @@ export default function FuelsPage() {
 
               <div className="mt-8 flex items-center gap-3">
                 <span className="h-px w-8 bg-primary" />
-                <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+                <span className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">
                   Four fuel choices
                 </span>
               </div>
@@ -123,13 +123,13 @@ export default function FuelsPage() {
                 >
                   <div className="min-w-0">
                     <div className="mb-5 flex items-center gap-4">
-                      <span className="font-heading text-lg font-semibold text-primary">
+                      <span className="font-heading text-heading-h4 font-semibold text-primary">
                         0{index + 1}
                       </span>
 
                       <span className="h-px flex-1 bg-border" />
 
-                      <span className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+                      <span className="text-caption font-semibold uppercase tracking-widest text-muted-foreground">
                         Fuel collection
                       </span>
                     </div>
@@ -146,20 +146,20 @@ export default function FuelsPage() {
                   </div>
 
                   <div className="flex min-w-0 flex-col items-start justify-center">
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                    <span className="text-meta font-semibold uppercase tracking-[0.18em] text-primary">
                       Fuel option 0{index + 1}
                     </span>
 
-                    <h2 className="mt-5 font-heading text-[clamp(2.8rem,5vw,6rem)] font-semibold leading-[1.05] tracking-[-0.07em]">
+                    <h2 className="mt-5 font-heading text-fuel font-semibold leading-[1.05] tracking-[-0.07em]">
                       {fuel.name}
                     </h2>
 
-                    <p className="mt-5 font-heading text-lg font-medium text-foreground/80">
+                    <p className="mt-5 font-heading text-description font-medium text-foreground/80">
                       {fuel.tagline}
                     </p>
 
                     <p
-                      className={`${muted} my-7 max-w-md text-base leading-relaxed`}
+                      className={`${muted} my-7 max-w-md leading-relaxed`}
                     >
                       {fuel.copy}
                     </p>
@@ -170,11 +170,11 @@ export default function FuelsPage() {
 
                     <div className="mt-12 hidden w-full max-w-xs border-t border-border pt-5 md:block">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs uppercase tracking-widest text-muted-foreground">
+                        <span className="text-meta uppercase tracking-widest text-muted-foreground">
                           JS Fuel range
                         </span>
 
-                        <span className="text-xs font-semibold text-primary">
+                        <span className="text-meta font-semibold text-primary">
                           0{index + 1} / 04
                         </span>
                       </div>
@@ -190,11 +190,11 @@ export default function FuelsPage() {
       <section className="bg-surface py-section">
         <div className="site-container flex flex-wrap items-end justify-between gap-8">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-primary">
+            <span className="text-meta font-bold uppercase tracking-widest text-primary">
               Beyond the fuel
             </span>
 
-            <h2 className="mt-6 font-heading text-section font-semibold uppercase leading-[1.05] tracking-[-0.06em]">
+            <h2 className="mt-6 font-heading text-heading-h2 font-semibold uppercase leading-[1.05] tracking-[-0.06em]">
               One complete
               <br />
               <em className="not-italic text-primary">experience.</em>

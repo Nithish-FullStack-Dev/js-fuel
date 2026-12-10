@@ -21,7 +21,7 @@ export function WordReveal({ text }: { text: string }) {
   return (
     <p
       ref={ref}
-      className="word-reveal font-heading text-[clamp(2.5rem,6vw,7rem)] font-semibold uppercase leading-[1.1] tracking-[-.06em]"
+      className="word-reveal font-heading text-word font-semibold uppercase leading-[1.1] tracking-[-.06em]"
       aria-label={text}
     >
       {text.split(" ").map((word, i) => (

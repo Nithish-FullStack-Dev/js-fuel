@@ -23,11 +23,11 @@ export default function ExperiencePage() {
       />
       <section className={section}>
         <div className="site-container grid gap-8 md:grid-cols-[1fr_2fr]">
-          <span className="text-xs font-bold uppercase tracking-widest text-primary">
+          <span className="text-meta font-bold uppercase tracking-widest text-primary">
             The forecourt
           </span>
           <div>
-            <p className="font-heading text-[clamp(1.8rem,3vw,3.5rem)] leading-snug tracking-tight">
+            <p className="font-heading text-subheading leading-snug tracking-tight">
               Every detail has a role: the canopy announces the stop, the
               forecourt guides movement, and the dispenser makes choice clear.
             </p>
@@ -59,7 +59,7 @@ export default function ExperiencePage() {
             <br />
             <em className="not-italic text-primary">MADE CLEAR.</em>
           </h2>
-          <p className="mb-10 max-w-lg leading-relaxed">
+          <p className="mb-10 max-w-lg text-description leading-relaxed">
             The dispenser concept presents the fuel options within a consistent
             branded interface.
           </p>
@@ -69,10 +69,10 @@ export default function ExperiencePage() {
       <section className={section}>
         <div className="site-container grid gap-12 md:grid-cols-2">
           <article className="border-t border-border pt-5">
-            <span className="text-xs font-bold uppercase tracking-widest text-primary">
+            <span className="text-meta font-bold uppercase tracking-widest text-primary">
               02 / Station identity
             </span>
-            <h2 className="mt-8 font-heading text-4xl font-semibold tracking-tight">
+            <h2 className="mt-8 font-heading text-heading-compact font-semibold tracking-tight">
               Familiar from first sight.
             </h2>
             <p className={muted + " mt-6"}>
@@ -81,10 +81,10 @@ export default function ExperiencePage() {
             </p>
           </article>
           <article className="border-t border-border pt-5">
-            <span className="text-xs font-bold uppercase tracking-widest text-primary">
+            <span className="text-meta font-bold uppercase tracking-widest text-primary">
               03 / Onward movement
             </span>
-            <h2 className="mt-8 font-heading text-4xl font-semibold tracking-tight">
+            <h2 className="mt-8 font-heading text-heading-compact font-semibold tracking-tight">
               Built around the journey.
             </h2>
             <p className={muted + " mt-6"}>

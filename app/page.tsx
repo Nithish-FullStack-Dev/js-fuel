@@ -73,7 +73,7 @@ export default function Home() {
             />
           </ImageReveal>
 
-          <p className="mt-3 text-right text-[.65rem] uppercase tracking-widest text-muted-foreground">
+          <p className="mt-3 text-right text-caption uppercase tracking-widest text-muted-foreground">
             Movement / distribution
           </p>
         </div>
@@ -116,7 +116,7 @@ export default function Home() {
             YOU MOVE.
           </RevealHeading>
           <div className="flex flex-wrap items-end justify-between gap-8">
-            <p className="max-w-md leading-relaxed">
+            <p className="max-w-md text-description leading-relaxed">
               A visual language from canopy to dispenser helps the station
               concept feel connected and easy to understand.
             </p>
@@ -181,11 +181,11 @@ export default function Home() {
                 key={n}
                 className="grid gap-3 border-b border-border py-8 transition-[padding,color] hover:pl-3 hover:text-primary sm:grid-cols-[4rem_1fr_1fr]"
               >
-                <span className="text-xs font-bold text-primary">{n}</span>
-                <h3 className="font-heading text-[clamp(1.5rem,3vw,3rem)] font-medium tracking-tight">
+                <span className="text-meta font-bold text-primary">{n}</span>
+                <h3 className="font-heading text-heading-h3 font-medium tracking-tight">
                   {title}
                 </h3>
-                <p className={muted + " max-w-sm text-sm"}>{copy}</p>
+                <p className={muted + " max-w-sm"}>{copy}</p>
               </article>
             ))}
           </div>
@@ -204,13 +204,13 @@ export default function Home() {
           <div className="grid grid-cols-2 gap-6 border-t border-border pt-7">
             <div>
               <AnimatedCounter end={4} />
-              <p className="mt-3 text-xs font-bold uppercase tracking-widest">
+              <p className="mt-3 text-meta font-bold uppercase tracking-widest">
                 Fuel choices
               </p>
             </div>
             <div>
               <AnimatedCounter end={1} />
-              <p className="mt-3 text-xs font-bold uppercase tracking-widest">
+              <p className="mt-3 text-meta font-bold uppercase tracking-widest">
                 Station concept
               </p>
             </div>
@@ -233,16 +233,16 @@ export default function Home() {
                 key={question}
                 className="group border-b border-border py-6"
               >
-                <summary className="flex list-none items-center justify-between gap-6 font-heading text-lg font-medium [&::-webkit-details-marker]:hidden">
+                <summary className="flex list-none items-center justify-between gap-6 font-heading text-heading-h4 font-medium [&::-webkit-details-marker]:hidden">
                   <span>
-                    <span className="mr-5 text-xs text-primary">0{i + 1}</span>
+                    <span className="mr-5 text-meta text-primary">0{i + 1}</span>
                     {question}
                   </span>
                   <span className="text-primary transition-transform group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className={muted + " max-w-xl pt-5 pl-9 text-sm"}>
+                <p className={muted + " max-w-xl pt-5 pl-9"}>
                   {answer}
                 </p>
               </details>
@@ -263,7 +263,7 @@ export default function Home() {
               Have a question about the fuel range or station concept? Send the
               details of your enquiry.
             </p>
-            <p className="mt-6 text-sm text-muted-foreground">
+            <p className="mt-6 text-description text-muted-foreground">
               Verified phone and email details are pending.
             </p>
           </div>

@@ -34,13 +34,13 @@ export function SiteFooter() {
               className="h-10 w-auto object-contain md:h-14"
               priority
             />
-            <p className="mt-4 max-w-55 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-55 text-description leading-relaxed text-muted-foreground">
               Petrol · Diesel · CNG · Auto LPG
             </p>
           </div>
           <div>
             <h3 className={eyebrow}>Explore</h3>
-            <div className="mt-6 grid gap-3 text-sm">
+            <div className="mt-6 grid gap-3 text-nav">
               {[
                 ["About", "/about"],
                 ["Fuels", "/fuels"],
@@ -59,7 +59,7 @@ export function SiteFooter() {
           </div>
           <div>
             <h3 className={eyebrow}>Fuel range</h3>
-            <div className="mt-6 grid gap-3 text-sm">
+            <div className="mt-6 grid gap-3 text-nav">
               {[
                 ["Petrol", "petrol"],
                 ["Diesel", "diesel"],
@@ -80,16 +80,16 @@ export function SiteFooter() {
             <h3 className={eyebrow}>Enquiries</h3>
             <Link
               href="/contact"
-              className="mt-6 inline-flex items-center gap-2 border-b border-primary pb-2 text-sm text-primary"
+              className="mt-6 inline-flex items-center gap-2 border-b border-primary pb-2 text-nav text-primary"
             >
               Start a conversation <ArrowUpRight size={16} />
             </Link>
-            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-5 text-description leading-relaxed text-muted-foreground">
               Direct contact details will be listed when verified.
             </p>
           </div>
         </div>
-        <div className="flex flex-wrap justify-between gap-3 border-t border-border py-6 text-[.65rem] uppercase tracking-widest text-muted-foreground">
+        <div className="flex flex-wrap justify-between gap-3 border-t border-border py-6 text-caption uppercase tracking-widest text-muted-foreground">
           <span>© JS Fuel</span>
           <span>Station concept and fuel range</span>
         </div>

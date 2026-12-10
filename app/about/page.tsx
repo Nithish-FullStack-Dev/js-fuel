@@ -22,11 +22,11 @@ export default function AboutPage() {
       />
       <section className={section}>
         <div className="site-container grid gap-10 md:grid-cols-[1fr_2fr]">
-          <span className="text-xs font-bold uppercase tracking-widest text-primary">
+          <span className="text-meta font-bold uppercase tracking-widest text-primary">
             The idea
           </span>
           <div>
-            <p className="font-heading text-[clamp(1.8rem,3vw,3.5rem)] leading-snug tracking-tight">
+            <p className="font-heading text-subheading leading-snug tracking-tight">
               Movement matters. Four familiar fuel choices belong within one
               straightforward station experience.
             </p>
@@ -55,7 +55,7 @@ export default function AboutPage() {
             <br />
             <em className="not-italic text-primary">EVERY TURN.</em>
           </h2>
-          <p className="mb-10 max-w-lg leading-relaxed">
+          <p className="mb-10 max-w-lg text-description leading-relaxed">
             A cohesive visual system connects the approach, canopy and
             dispenser.
           </p>
@@ -75,8 +75,8 @@ export default function AboutPage() {
                 key={n}
                 className="grid gap-4 border-b border-border py-8 sm:grid-cols-[5rem_1fr_1fr]"
               >
-                <span className="text-sm text-primary">{n}</span>
-                <h3 className="font-heading text-3xl font-semibold">{title}</h3>
+                <span className="text-description text-primary">{n}</span>
+                <h3 className="font-heading text-heading-h3 font-semibold">{title}</h3>
                 <p className={muted}>{copy}</p>
               </article>
             ))}

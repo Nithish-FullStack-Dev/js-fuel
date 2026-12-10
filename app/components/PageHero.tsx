@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { display, eyebrow } from "./ui";
+import { pageTitle, eyebrow } from "./ui";
 
 type Props = {
   label: string;
@@ -30,16 +30,14 @@ export function PageHero({
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/75 to-background/25" />
       <div className="site-container">
         <span className={eyebrow}>{label}</span>
-        <h1
-          className={
-            display + " mt-8 max-w-6xl break-words text-[clamp(3rem,9vw,9rem)]"
-          }
-        >
+        <h1 className={pageTitle + " mt-8 max-w-6xl break-words"}>
           {title}
           <br />
           <em className="not-italic text-primary">{accent}</em>
         </h1>
-        <p className="mt-8 max-w-xl text-lead leading-relaxed">{description}</p>
+        <p className="mt-8 max-w-xl text-description leading-relaxed">
+          {description}
+        </p>
       </div>
     </section>
   );
