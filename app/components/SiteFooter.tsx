@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { display, eyebrow } from "./ui";
+import Image from "next/image";
 
 export function SiteFooter() {
   return (
@@ -25,9 +26,14 @@ export function SiteFooter() {
         </div>
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="font-heading text-xl font-bold tracking-[-.07em]">
-              <span className="text-primary">JS/</span>FUEL
-            </p>
+            <Image
+              src="/images/logo-white.png"
+              alt="Js fuel"
+              width={180}
+              height={60}
+              className="h-10 w-auto object-contain md:h-14"
+              priority
+            />
             <p className="mt-4 max-w-55 text-sm leading-relaxed text-muted-foreground">
               Petrol · Diesel · CNG · Auto LPG
             </p>
