@@ -40,7 +40,7 @@ export function SiteFooter() {
           </div>
           <div>
             <h3 className={eyebrow}>Explore</h3>
-            <div className="mt-6 grid gap-3 text-nav">
+            <div className="mt-6 grid gap-3 text-heading">
               {[
                 ["About", "/about"],
                 ["Fuels", "/fuels"],
@@ -59,7 +59,7 @@ export function SiteFooter() {
           </div>
           <div>
             <h3 className={eyebrow}>Fuel range</h3>
-            <div className="mt-6 grid gap-3 text-nav">
+            <div className="mt-6 grid gap-3 text-heading">
               {[
                 ["Petrol", "petrol"],
                 ["Diesel", "diesel"],

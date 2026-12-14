@@ -1,558 +1,175 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { eyebrow, textLink } from "./ui";
 
 const fuels = [
   {
     id: "petrol",
     name: "Petrol",
-    line: "The everyday drive",
+    line: "Powering your everyday journeys",
     image: "/images/1.png",
-    detail: "A familiar choice for the journeys that fill every day.",
+    detail:
+      "From daily commutes to weekend road trips, petrol offers a responsive and convenient driving experience. It is a versatile fuel choice for modern vehicles, supporting everyday mobility across city roads and highways.",
+    features: [
+      "Smooth and responsive driving experience",
+      "Suitable for everyday city commuting",
+      "Compatible with a wide range of petrol vehicles",
+      "Convenient refuelling for daily journeys",
+    ],
+    suitableFor: "Cars, motorcycles, scooters and petrol-powered vehicles",
   },
   {
     id: "diesel",
     name: "Diesel",
-    line: "The longer haul",
+    line: "Built for the longer journey",
     image: "/images/2.png",
-    detail: "A fuel option for journeys that demand more distance and utility.",
+    detail:
+      "Diesel is a dependable fuel choice for vehicles that demand endurance, torque and efficiency. Whether it is commercial transportation, highway travel or demanding workloads, diesel supports vehicles built to go the extra mile.",
+    features: [
+      "Strong torque for demanding journeys",
+      "Suitable for long-distance transportation",
+      "Supports heavy-duty vehicle applications",
+      "Efficient performance under sustained workloads",
+    ],
+    suitableFor: "SUVs, trucks, buses and diesel-powered commercial vehicles",
   },
   {
     id: "cng",
     name: "CNG",
-    line: "Another route",
+    line: "A smarter approach to everyday mobility",
     image: "/images/3.png",
-    detail: "A distinct fuel choice within the JS Fuel station range.",
+    detail:
+      "Compressed Natural Gas offers an alternative approach to everyday transportation. With potentially lower running costs and reduced emissions compared to conventional fuels, CNG is a practical choice for compatible vehicles and frequent commuters.",
+    features: [
+      "Potentially lower everyday running costs",
+      "Lower emissions of certain pollutants",
+      "Suitable for frequent urban commuting",
+      "An alternative to conventional liquid fuels",
+    ],
+    suitableFor: "CNG-compatible cars, taxis and commercial vehicles",
   },
   {
     id: "lpg",
     name: "Auto LPG",
-    line: "More choice",
+    line: "More choices for modern mobility",
     image: "/images/4.png",
-    detail: "Another way to choose the fuel that fits your journey.",
+    detail:
+      "Auto LPG provides an alternative fuel option for compatible vehicles, balancing everyday convenience with efficient mobility. It offers drivers another way to manage transportation costs while potentially reducing certain exhaust emissions.",
+    features: [
+      "Potentially economical fuel alternative",
+      "Smooth operation in compatible engines",
+      "Lower emissions of certain pollutants",
+      "Suitable for personal and commercial mobility",
+    ],
+    suitableFor: "LPG-compatible cars, taxis and light commercial vehicles",
   },
 ];
 
 export function FuelShowcase() {
-  const [active, setActive] = useState(0);
-
-  const wrapRef = useRef<HTMLDivElement>(null);
-
-  const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  const activeRef = useRef(0);
-
-  const animationRef = useRef<gsap.core.Timeline | null>(null);
-
-  const scrollTweenRef = useRef<gsap.core.Tween | null>(null);
-
-  const autoScrollingRef = useRef(false);
-
-  const changeFuel = useCallback((index: number) => {
-    if (index < 0 || index >= fuels.length || index === activeRef.current) {
-      return;
-    }
-
-    const previous = activeRef.current;
-
-    activeRef.current = index;
-    setActive(index);
-
-    const outgoingImage = imageRefs.current[previous];
-    const incomingImage = imageRefs.current[index];
-
-    const outgoingContent = contentRefs.current[previous];
-    const incomingContent = contentRefs.current[index];
-
-    if (
-      !outgoingImage ||
-      !incomingImage ||
-      !outgoingContent ||
-      !incomingContent
-    ) {
-      return;
-    }
-
-    animationRef.current?.kill();
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    const inactiveImages = imageRefs.current.filter(
-      (element, i) => element && i !== previous && i !== index,
-    );
-
-    const inactiveContent = contentRefs.current.filter(
-      (element, i) => element && i !== previous && i !== index,
-    );
-
-    gsap.set(inactiveImages, {
-      autoAlpha: 0,
-      xPercent: 0,
-      scale: 1,
-      zIndex: 0,
-    });
-
-    gsap.set(inactiveContent, {
-      autoAlpha: 0,
-      y: 0,
-    });
-
-    if (reducedMotion) {
-      gsap.set(outgoingImage, {
-        autoAlpha: 0,
-        xPercent: 0,
-        scale: 1,
-        zIndex: 0,
-      });
-
-      gsap.set(incomingImage, {
-        autoAlpha: 1,
-        xPercent: 0,
-        scale: 1,
-        zIndex: 1,
-      });
-
-      gsap.set(outgoingContent, {
-        autoAlpha: 0,
-        y: 0,
-      });
-
-      gsap.set(incomingContent, {
-        autoAlpha: 1,
-        y: 0,
-      });
-
-      gsap.set(incomingContent.querySelectorAll("[data-reveal]"), {
-        clearProps: "opacity,visibility,transform",
-      });
-
-      return;
-    }
-
-    const direction = index > previous ? 1 : -1;
-
-    const incomingElements = incomingContent.querySelectorAll("[data-reveal]");
-
-    gsap.set(outgoingImage, {
-      zIndex: 2,
-    });
-
-    gsap.set(incomingImage, {
-      autoAlpha: 0,
-      xPercent: direction * 7,
-      scale: 1.075,
-      zIndex: 3,
-    });
-
-    gsap.set(incomingContent, {
-      autoAlpha: 1,
-      y: 0,
-    });
-
-    gsap.set(incomingElements, {
-      autoAlpha: 0,
-      y: 26,
-    });
-
-    const timeline = gsap.timeline({
-      defaults: {
-        overwrite: "auto",
-      },
-      onComplete: () => {
-        gsap.set(outgoingImage, {
-          autoAlpha: 0,
-          xPercent: 0,
-          scale: 1,
-          zIndex: 0,
-        });
-
-        gsap.set(incomingImage, {
-          autoAlpha: 1,
-          xPercent: 0,
-          scale: 1,
-          zIndex: 1,
-        });
-
-        gsap.set(outgoingContent, {
-          autoAlpha: 0,
-          y: 0,
-        });
-
-        gsap.set(incomingContent, {
-          autoAlpha: 1,
-          y: 0,
-        });
-
-        gsap.set(incomingElements, {
-          clearProps: "opacity,visibility,transform",
-        });
-
-        animationRef.current = null;
-      },
-    });
-
-    timeline
-      .to(
-        outgoingImage,
-        {
-          autoAlpha: 0,
-          scale: 1.035,
-          xPercent: direction * -5,
-          duration: 1,
-          ease: "power2.inOut",
-        },
-        0,
-      )
-      .to(
-        incomingImage,
-        {
-          autoAlpha: 1,
-          scale: 1,
-          xPercent: 0,
-          duration: 1.15,
-          ease: "power3.out",
-        },
-        0.06,
-      )
-      .to(
-        outgoingContent,
-        {
-          autoAlpha: 0,
-          y: -20,
-          duration: 0.38,
-          ease: "power2.in",
-        },
-        0,
-      )
-      .to(
-        incomingElements,
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.75,
-          stagger: 0.075,
-          ease: "power3.out",
-        },
-        0.22,
-      );
-
-    animationRef.current = timeline;
-  }, []);
-
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
-
-    imageRefs.current.forEach((element, index) => {
-      if (!element) return;
-
-      gsap.set(element, {
-        autoAlpha: index === activeRef.current ? 1 : 0,
-        xPercent: 0,
-        scale: 1,
-        zIndex: index === activeRef.current ? 1 : 0,
-      });
-    });
-
-    contentRefs.current.forEach((element, index) => {
-      if (!element) return;
-
-      gsap.set(element, {
-        autoAlpha: index === activeRef.current ? 1 : 0,
-        y: 0,
-      });
-    });
-
-    const media = gsap.matchMedia();
-
-    media.add("(min-width: 1024px)", () => {
-      if (!wrapRef.current) return;
-
-      const updateFromScroll = (progress: number) => {
-        if (autoScrollingRef.current) return;
-
-        const index = Math.min(
-          fuels.length - 1,
-          Math.floor(progress * fuels.length),
-        );
-
-        changeFuel(index);
-      };
-
-      const trigger = ScrollTrigger.create({
-        trigger: wrapRef.current,
-        start: "top top",
-        end: "bottom bottom",
-        invalidateOnRefresh: true,
-
-        onUpdate: (self) => {
-          updateFromScroll(self.progress);
-        },
-
-        onRefresh: (self) => {
-          updateFromScroll(self.progress);
-        },
-      });
-
-      return () => {
-        trigger.kill();
-      };
-    });
-
-    return () => {
-      media.revert();
-
-      animationRef.current?.kill();
-      scrollTweenRef.current?.kill();
-
-      animationRef.current = null;
-      scrollTweenRef.current = null;
-      autoScrollingRef.current = false;
-    };
-  }, [changeFuel]);
-
-  const selectFuel = (index: number) => {
-    const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
-
-    if (isDesktop && wrapRef.current) {
-      scrollTweenRef.current?.kill();
-
-      autoScrollingRef.current = true;
-    }
-
-    changeFuel(index);
-
-    if (!isDesktop || !wrapRef.current) return;
-
-    const section = wrapRef.current;
-
-    const sectionTop = window.scrollY + section.getBoundingClientRect().top;
-
-    const scrollDistance = Math.max(
-      0,
-      section.offsetHeight - window.innerHeight,
-    );
-
-    const target = sectionTop + scrollDistance * ((index + 0.5) / fuels.length);
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    scrollTweenRef.current = gsap.to(window, {
-      scrollTo: {
-        y: target,
-        autoKill: true,
-      },
-      duration: reducedMotion ? 0 : 1.2,
-      ease: "power3.inOut",
-      overwrite: "auto",
-
-      onComplete: () => {
-        autoScrollingRef.current = false;
-        scrollTweenRef.current = null;
-      },
-
-      onInterrupt: () => {
-        autoScrollingRef.current = false;
-        scrollTweenRef.current = null;
-      },
-    });
-  };
-
   return (
-    <section ref={wrapRef} className="relative min-w-0 lg:h-[400svh]">
-      <div className="relative lg:sticky lg:top-0 lg:flex lg:min-h-svh lg:flex-col lg:justify-center">
-        <div className="site-container w-full py-12 lg:py-10">
-          <div className="mb-8 flex items-center justify-between border-t border-border pt-4">
-            <span className="text-meta font-bold uppercase tracking-[0.2em]">
-              The Fuel Range
-            </span>
+    <section className="relative w-full py-12 md:py-20 lg:py-24">
+      <div className="site-container">
+        <div className="mb-10 flex items-center justify-between border-t border-border pt-4 md:mb-16">
+          <span className="text-meta font-bold uppercase tracking-[0.2em]">
+            The Fuel Range
+          </span>
 
-            <span className="font-heading text-label font-semibold tabular-nums text-primary">
-              0{active + 1}
-              <span className="mx-2 text-muted-foreground">/</span>
-              04
-            </span>
-          </div>
+          <span className="font-heading text-label font-semibold text-primary">
+            04 Fuel Types
+          </span>
+        </div>
 
-          <div className="grid min-w-0 items-stretch gap-8 lg:grid-cols-[1.1fr_.9fr] lg:gap-16">
-            <div className="group relative h-[420px] min-w-0 overflow-hidden bg-[#171c20] sm:h-[520px] lg:h-[min(70svh,680px)]">
-              {fuels.map((fuel, index) => (
+        <div className="flex flex-col gap-12 md:gap-20 lg:gap-24">
+          {fuels.map((fuel, index) => {
+            const isReversed = index % 2 !== 0;
+
+            return (
+              <article
+                key={fuel.id}
+                className="grid min-w-0 items-center gap-8 lg:grid-cols-2 lg:gap-16 xl:gap-24"
+              >
                 <div
-                  key={fuel.id}
-                  ref={(element) => {
-                    imageRefs.current[index] = element;
-                  }}
-                  aria-hidden={active !== index}
-                  className={`absolute inset-0 will-change-transform ${
-                    index === 0 ? "opacity-100" : "opacity-0"
+                  className={`relative h-[320px] min-w-0 overflow-hidden bg-[#171c20] sm:h-[420px] lg:h-[480px] xl:h-[540px] ${
+                    isReversed ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
                   <Image
                     src={fuel.image}
                     alt=""
                     fill
-                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    sizes="(max-width: 1023px) 100vw, 50vw"
                     className="scale-110 object-cover opacity-25 blur-2xl"
                     aria-hidden="true"
                   />
 
-                  <div className="absolute inset-0 bg-black/10" />
+                  <Image
+                    src={fuel.image}
+                    alt={`${fuel.name} dispenser`}
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 50vw"
+                    className="object-contain"
+                  />
 
-                  <div className="absolute inset-0">
-                    <Image
-                      src={fuel.image}
-                      alt={`${fuel.name} dispenser`}
-                      fill
-                      priority={index === 0}
-                      loading={index === 0 ? "eager" : undefined}
-                      sizes="(max-width: 1024px) 100vw, 55vw"
-                      className="object-contain"
-                    />
+                  <div className="absolute right-5 top-5 rounded-full border border-white/25 bg-black/20 px-3 py-2 text-caption font-medium uppercase tracking-widest text-white backdrop-blur-md">
+                    Fuel {String(index + 1).padStart(2, "0")}
                   </div>
                 </div>
-              ))}
 
-              <div className="pointer-events-none absolute bottom-5 left-5 z-10 flex items-center gap-3 sm:bottom-7 sm:left-7">
-                <span className="h-[2px] w-8 bg-primary" />
-                <span className="text-caption font-semibold uppercase tracking-[0.2em] text-white drop-shadow-md">
-                  JS Fuel Collection
-                </span>
-              </div>
+                <div
+                  className={`flex min-w-0 flex-col items-start justify-center ${
+                    isReversed ? "lg:order-1" : "lg:order-2"
+                  }`}
+                >
+                  <span className="mt-5 text-meta font-medium text-primary uppercase tracking-widest text-muted-foreground">
+                    {String(index + 1).padStart(2, "0")} / {fuel.line}
+                  </span>
 
-              <div className="pointer-events-none absolute right-5 top-5 z-10 rounded-full border border-white/25 bg-black/20 px-3 py-2 text-caption font-medium uppercase tracking-widest text-white backdrop-blur-md">
-                Fuel 0{active + 1}
-              </div>
-            </div>
+                  <h3 className="mt-4 break-words font-heading text-fuel-name font-semibold leading-[1.1] tracking-[-0.06em]">
+                    {fuel.name}
+                  </h3>
 
-            <div className="flex min-w-0 flex-col justify-between">
-              <div>
-                <span className={eyebrow}>Choose your energy</span>
+                  <p className="mt-6 text-description leading-relaxed text-muted-foreground">
+                    {fuel.detail}
+                  </p>
 
-                <div className="relative grid min-h-[290px] py-8 sm:min-h-[310px]">
-                  {fuels.map((fuel, index) => (
-                    <div
-                      key={fuel.id}
-                      ref={(element) => {
-                        contentRefs.current[index] = element;
-                      }}
-                      id={`fuel-panel-${fuel.id}`}
-                      role="tabpanel"
-                      aria-labelledby={`fuel-tab-${fuel.id}`}
-                      aria-hidden={active !== index}
-                      className={`col-start-1 row-start-1 flex min-w-0 flex-col items-start justify-start ${
-                        active !== index
-                          ? "pointer-events-none opacity-0"
-                          : "opacity-100"
-                      }`}
-                    >
-                      <span
-                        data-reveal
-                        className="text-meta font-medium uppercase tracking-widest text-muted-foreground"
-                      >
-                        0{index + 1} / Four choices
-                      </span>
+                  <div className="mt-8 w-full">
+                    <h4 className="mb-5 font-heading text-heading-h4 font-semibold">
+                      Key Benefits
+                    </h4>
 
-                      <h3
-                        data-reveal
-                        className="mt-4 break-words font-heading text-fuel-name font-semibold leading-[1.05] tracking-[-0.06em]"
-                      >
-                        {fuel.name}
-                      </h3>
+                    <ul className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
+                      {fuel.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-3">
+                          <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" />
 
-                      <p
-                        data-reveal
-                        className="my-7 max-w-sm text-description leading-relaxed text-muted-foreground"
-                      >
-                        {fuel.detail}
-                      </p>
+                          <span className="text-description leading-relaxed text-muted-foreground">
+                            {feature}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-                      <div data-reveal>
-                        <Link
-                          href={`/fuels#${fuel.id}`}
-                          tabIndex={active === index ? 0 : -1}
-                          className={textLink}
-                        >
-                          Explore {fuel.name} ↗
-                        </Link>
-                      </div>
-                    </div>
-                  ))}
+                  <div className="mt-8 w-full border-y border-border py-5">
+                    <span className="text-label font-semibold uppercase tracking-widest text-primary">
+                      Suitable For
+                    </span>
+
+                    <p className="mt-3 text-description leading-relaxed text-muted-foreground">
+                      {fuel.suitableFor}
+                    </p>
+                  </div>
+
+                  <Link
+                    href={`/fuels#${fuel.id}`}
+                    className={`${textLink} mt-8`}
+                  >
+                    Explore {fuel.name} ↗
+                  </Link>
                 </div>
-              </div>
-
-              <div
-                role="tablist"
-                aria-label="Fuel types"
-                className="grid grid-cols-2 border-t border-border"
-              >
-                {fuels.map((fuel, index) => {
-                  const isActive = active === index;
-
-                  return (
-                    <button
-                      key={fuel.id}
-                      id={`fuel-tab-${fuel.id}`}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-controls={`fuel-panel-${fuel.id}`}
-                      onClick={() => selectFuel(index)}
-                      className={`group relative min-w-0 overflow-hidden border-b border-border px-3 py-5 text-left outline-offset-[-2px] transition-colors duration-500 ease-out hover:text-primary focus-visible:outline-2 focus-visible:outline-primary sm:px-5 ${
-                        isActive ? "text-primary" : "text-foreground"
-                      }`}
-                    >
-                      <span
-                        className={`absolute inset-0 origin-left bg-primary/[0.045] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          isActive
-                            ? "scale-x-100"
-                            : "scale-x-0 group-hover:scale-x-100"
-                        }`}
-                      />
-
-                      <span
-                        className={`absolute bottom-0 left-0 h-[2px] bg-primary transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          isActive ? "w-full" : "w-0 group-hover:w-full"
-                        }`}
-                      />
-
-                      <span className="relative z-10 block">
-                        <span className="mr-3 text-meta text-muted-foreground">
-                          0{index + 1}
-                        </span>
-
-                        <span className="font-heading text-heading-h4 font-semibold">
-                          {fuel.name}
-                        </span>
-                      </span>
-
-                      <small className="relative z-10 mt-2 block pl-6 text-description leading-relaxed text-muted-foreground">
-                        {fuel.line}
-                      </small>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 h-[2px] w-full overflow-hidden bg-border">
-            <div
-              className="h-full bg-primary transition-[width] duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              style={{
-                width: `${((active + 1) / fuels.length) * 100}%`,
-              }}
-            />
-          </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

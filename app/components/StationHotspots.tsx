@@ -1,86 +1,58 @@
-"use client";
-import Image from "next/image";
-import { useState } from "react";
-import { eyebrow, section } from "./ui";
+import { eyebrow, section, display, muted } from "./ui";
+
 const details = [
   {
-    label: "The canopy",
-    copy: "A consistent station identity announces the stop from a distance.",
-    position: "left-[64%] top-[26%]",
+    label: "The Canopy",
+    copy: "A distinctive station identity designed for clear visibility, providing a sheltered and convenient refuelling environment for customers throughout their journey.",
   },
   {
-    label: "The forecourt",
-    copy: "A clear approach helps drivers find their fuel choice.",
-    position: "left-[45%] top-[68%]",
+    label: "The Forecourt",
+    copy: "A thoughtfully arranged station layout with spacious vehicle access, clear navigation and convenient movement between fuel dispensers.",
   },
   {
-    label: "The dispenser",
-    copy: "Four familiar fuel choices are presented at the point of use.",
-    position: "left-[80%] top-[60%]",
+    label: "The Dispenser",
+    copy: "Designed to offer a straightforward refuelling experience with multiple fuel choices, including Petrol, Diesel, CNG and Auto LPG.",
   },
 ];
+
 export function StationHotspots() {
-  const [active, setActive] = useState(0);
   return (
-    <section className={section + " bg-surface"}>
+    <section className={`${section} bg-surface`}>
       <div className="site-container">
-        <div className="flex justify-between border-t border-border pt-4">
-          <span className={eyebrow}>The station / explore</span>
-          <span className="text-meta uppercase tracking-widest text-muted-foreground">
-            Select a detail
-          </span>
+        <div className="border-t border-border pt-4">
+          <span className={eyebrow}>The Station Experience</span>
         </div>
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1.7fr_.7fr]">
-          <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/10]">
-            <Image
-              src="/images/editorial/station-at-dusk.webp"
-              alt="Station concept showing canopy, forecourt and dispensers"
-              fill
-              sizes="(max-width: 1024px) 100vw, 70vw"
-              className="object-cover"
-            />
-            {details.map((detail, i) => (
-              <button
-                type="button"
-                key={detail.label}
-                onClick={() => setActive(i)}
-                aria-label={"Explore " + detail.label}
-                aria-pressed={active === i}
-                className={
-                  "absolute grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-primary text-meta font-bold transition-transform hover:scale-125 sm:size-12 " +
-                  detail.position +
-                  (active === i
-                    ? " bg-primary text-background"
-                    : " bg-background/85 text-primary")
-                }
-              >
-                {i + 1}
-              </button>
-            ))}
-          </div>
-          <div className="border-t-2 border-primary pt-5">
-            <span className={eyebrow}>0{active + 1} / 03</span>
-            <h2 className="mt-10 font-heading text-detail font-semibold leading-tight tracking-[-.06em]">
-              {details[active].label}
-            </h2>
-            <p className="mt-4 max-w-sm leading-relaxed text-muted-foreground">
-              {details[active].copy}
-            </p>
-            <div className="mt-10 flex gap-2">
-              {details.map((detail, i) => (
-                <button
-                  key={detail.label}
-                  type="button"
-                  onClick={() => setActive(i)}
-                  aria-label={"Show " + detail.label}
-                  aria-pressed={active === i}
-                  className={
-                    "h-1 w-10 " + (active === i ? "bg-primary" : "bg-border")
-                  }
-                />
-              ))}
-            </div>
-          </div>
+
+        <div className="mx-auto mt-12 max-w-4xl text-center">
+          <span className={eyebrow}>Designed Around Your Journey</span>
+
+          <h2 className={`${display} mt-5`}>More Than Just a Fuel Station</h2>
+
+          <p className={`${muted} mx-auto mt-6 max-w-3xl`}>
+            The JS Fuel station concept brings together thoughtful design,
+            convenient accessibility and multiple fuel choices to create a
+            welcoming experience for everyday commuters, travellers and
+            commercial drivers.
+          </p>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-8 md:mt-16 md:grid-cols-3 lg:gap-12">
+          {details.map((detail, index) => (
+            <article
+              key={detail.label}
+              className="border-t-2 border-primary pt-8"
+            >
+              <span className="font-heading text-heading-h2 font-semibold text-primary">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+
+              <h3 className="mt-6 font-heading text-heading-h4 font-semibold text-heading">
+                {detail.label}
+              </h3>
+
+              <p className={`${muted} mt-4`}>{detail.copy}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -235,16 +235,16 @@ export default function Home() {
               >
                 <summary className="flex list-none items-center justify-between gap-6 font-heading text-heading-h4 font-medium [&::-webkit-details-marker]:hidden">
                   <span>
-                    <span className="mr-5 text-meta text-primary">0{i + 1}</span>
+                    <span className="mr-5 text-meta text-primary">
+                      0{i + 1}
+                    </span>
                     {question}
                   </span>
                   <span className="text-primary transition-transform group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className={muted + " max-w-xl pt-5 pl-9"}>
-                  {answer}
-                </p>
+                <p className={muted + " max-w-xl pt-5 pl-9"}>{answer}</p>
               </details>
             ))}
           </div>
