@@ -1,245 +1,272 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
+  { href: "/about", label: "About Us" },
   { href: "/fuels", label: "Fuels" },
   { href: "/experience", label: "Experience" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact", label: "Contact Us" },
 ];
+const fuels = [
+  { name: "Petrol", id: "petrol", image: "/images/1.png" },
+  { name: "Diesel", id: "diesel", image: "/images/2.png" },
+  { name: "CNG", id: "cng", image: "/images/3.png" },
+  { name: "Auto LPG", id: "lpg", image: "/images/4.png" },
+];
+
+export function Brand() {
+  return (
+    <Link href="/" aria-label="JS Fuel home" className="shrink-0">
+      {/* Light mode */}
+      <Image
+        src="/images/logo-black.png"
+        alt="JS Fuel"
+        width={180}
+        height={60}
+        className="block h-8 w-auto object-contain md:h-10 dark:hidden"
+        priority
+      />
+
+      {/* Dark mode */}
+      <Image
+        src="/images/logo-white.png"
+        alt="JS Fuel"
+        width={180}
+        height={60}
+        className="hidden h-8 w-auto object-contain md:h-10 dark:block"
+        priority
+      />
+    </Link>
+  );
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
-
-  const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [fuelOpen, setFuelOpen] = useState(false);
+  const [preview, setPreview] = useState(0);
   const [scrolled, setScrolled] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
-    };
-
-    handleScroll();
-
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
-
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const frame = requestAnimationFrame(onScroll);
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
     };
   }, []);
-
   useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 1024) {
-        setOpen(false);
-      }
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-
-    const previousOverflow = document.body.style.overflow;
-
-    document.body.style.overflow = "hidden";
-
-    const handleEscape = (event: KeyboardEvent) => {
+    const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpen(false);
+        setMobileOpen(false);
+        setFuelOpen(false);
       }
     };
-
-    window.addEventListener("keydown", handleEscape);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleEscape);
+    const onPointer = (event: PointerEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      )
+        setFuelOpen(false);
     };
-  }, [open]);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+    };
+  }, []);
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  const toggleTheme = () => {
+    const root = document.documentElement;
+    const dark = !root.classList.contains("dark");
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      root.classList.add("theme-transition");
+    root.classList.toggle("dark", dark);
+    try {
+      localStorage.setItem("js-fuel-theme", dark ? "dark" : "light");
+    } catch {}
+    window.setTimeout(() => root.classList.remove("theme-transition"), 400);
+  };
+  const closeMenus = () => {
+    setMobileOpen(false);
+    setFuelOpen(false);
+  };
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-[110] h-20 border-b border-border/40 transition-colors duration-500 ${
-          scrolled || open || pathname !== "/"
-            ? "bg-background/95 backdrop-blur-xl"
-            : "bg-transparent"
-        }`}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[100] focus:rounded-lg focus:bg-apex-accent focus:px-3 focus:py-2 focus:text-apex-obsidian"
       >
-        <div className="site-container flex h-full items-center justify-between gap-6">
-          <Link
-            href="/"
-            aria-label="JS Fuel home"
-            onClick={() => setOpen(false)}
-            className="shrink-0 font-heading text-brand font-bold tracking-[-0.07em] text-foreground"
-          >
-            <Image
-              src="/images/logo-white.png"
-              alt="Js fuel"
-              width={180}
-              height={60}
-              className="h-10 w-auto object-contain md:h-14"
-              priority
-            />
-          </Link>
-
-          <nav
-            aria-label="Main navigation"
-            className="hidden items-center gap-6 lg:flex xl:gap-10"
-          >
-            {links.map((link) => (
+        Skip to main content
+      </a>
+      <header
+        className={`apex-glass-nav ${scrolled ? "apex-glass-nav-scrolled" : ""} fixed inset-x-3 top-3 z-50 mx-auto flex h-16 max-w-[1400px] items-center justify-between rounded-2xl px-4 sm:inset-x-5 md:h-[72px] md:px-7`}
+      >
+        <Brand />
+        <nav
+          className="hidden items-center gap-6 lg:flex xl:gap-9"
+          aria-label="Main navigation"
+        >
+          {links.map((link) =>
+            link.href === "/fuels" ? (
+              <div
+                className="relative"
+                ref={dropdownRef}
+                key={link.href}
+                onMouseEnter={() => setFuelOpen(true)}
+                onMouseLeave={() => setFuelOpen(false)}
+              >
+                <button
+                  type="button"
+                  aria-expanded={fuelOpen}
+                  aria-controls="fuel-menu"
+                  aria-current={pathname === "/fuels" ? "page" : undefined}
+                  onClick={() => setFuelOpen(!fuelOpen)}
+                  className={`flex items-center gap-1 border-b-2 px-0 py-2 font-display text-sm font-semibold transition-colors hover:text-apex-accent-accessible dark:hover:text-apex-accent ${pathname === "/fuels" ? "border-apex-accent text-apex-accent-accessible dark:text-apex-accent" : "border-transparent text-page-primary"}`}
+                >
+                  Fuels{" "}
+                  <ChevronDown
+                    className={`transition-transform ${fuelOpen ? "rotate-180" : ""}`}
+                    size={15}
+                    aria-hidden="true"
+                  />
+                </button>
+                {fuelOpen && (
+                  <div
+                    id="fuel-menu"
+                    className="apex-glass-menu absolute left-1/2 top-full -translate-x-1/2 grid w-[700px] grid-cols-[1fr_280px] gap-4 rounded-2xl p-4 text-page-primary"
+                  >
+                    <div className="grid gap-1">
+                      <Link
+                        href="/fuels"
+                        onClick={closeMenus}
+                        className="rounded-lg px-3 py-2 font-semibold hover:bg-apex-accent/10"
+                      >
+                        Explore all fuels
+                      </Link>
+                      {fuels.map((fuel, i) => (
+                        <Link
+                          key={fuel.id}
+                          href={`/fuels#${fuel.id}`}
+                          onMouseEnter={() => setPreview(i)}
+                          onFocus={() => setPreview(i)}
+                          onClick={closeMenus}
+                          className="rounded-lg px-3 py-2 font-semibold hover:bg-apex-accent/10"
+                        >
+                          <span className="mr-3 font-mono text-xs text-apex-accent-accessible dark:text-apex-accent">
+                            0{i + 1}
+                          </span>
+                          {fuel.name}
+                        </Link>
+                      ))}
+                    </div>
+                    <div className="apex-glass-subtle relative overflow-hidden rounded-xl">
+                      <Image
+                        src={fuels[preview].image}
+                        alt={`${fuels[preview].name} dispenser`}
+                        fill
+                        sizes="280px"
+                        className="object-contain p-3"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
-                className={`group relative py-3 text-nav font-semibold uppercase tracking-widest transition-colors duration-300 hover:text-primary ${
-                  pathname === link.href ? "text-primary" : "text-foreground"
-                }`}
+                className={`border-b-2 py-2 font-display text-sm font-semibold no-underline transition-colors hover:text-apex-accent-accessible dark:hover:text-apex-accent ${pathname === link.href ? "border-apex-accent text-apex-accent-accessible dark:text-apex-accent" : "border-transparent text-page-primary"}`}
               >
                 {link.label}
-
-                <span
-                  className={`absolute bottom-0 left-0 h-[2px] w-full origin-left bg-primary transition-transform duration-500 ease-out ${
-                    pathname === link.href
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100"
-                  }`}
-                />
               </Link>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-4">
-            <Link
-              href="/contact"
-              className="group hidden items-center gap-2 border border-primary px-5 py-3 text-button font-semibold uppercase tracking-widest text-primary transition-colors duration-300 hover:bg-primary hover:text-background lg:flex"
-            >
-              Enquire
-              <ArrowUpRight
-                size={16}
-                className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setOpen((previous) => !previous)}
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              aria-controls="site-menu"
-              className="relative z-[120] flex size-11 items-center justify-center border border-border transition-colors duration-300 hover:border-primary hover:text-primary lg:hidden"
-            >
-              <Menu
-                className={`absolute size-6 transition-[transform,opacity] duration-300 ${
-                  open
-                    ? "rotate-90 scale-50 opacity-0"
-                    : "rotate-0 scale-100 opacity-100"
-                }`}
-              />
-
-              <X
-                className={`absolute size-6 transition-[transform,opacity] duration-300 ${
-                  open
-                    ? "rotate-0 scale-100 opacity-100"
-                    : "-rotate-90 scale-50 opacity-0"
-                }`}
-              />
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <nav
-        id="site-menu"
-        aria-label="Mobile navigation"
-        aria-hidden={!open}
-        inert={!open}
-        className={`fixed inset-0 z-[100] h-dvh overflow-y-auto bg-surface px-gutter pt-20 pb-4 transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none lg:hidden ${
-          open
-            ? "translate-y-0 opacity-100"
-            : "pointer-events-none -translate-y-full opacity-0"
-        }`}
-      >
-        <div className="site-container flex min-h-full flex-col py-3">
-          <p className="mb-3 border-b border-border pb-3 text-eyebrow font-semibold uppercase tracking-widest text-primary">
-            Navigation
-          </p>
-
-          <div className="flex flex-col gap-1">
-            {links.map((link, index) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                aria-current={pathname === link.href ? "page" : undefined}
-                style={{
-                  transitionDelay: open
-                    ? `${60 + index * 50}ms`
-                    : `${Math.max(0, 240 - index * 50)}ms`,
-                }}
-                className={`group flex items-center gap-3 border-b border-border py-3 transition-[transform,opacity] duration-[400ms] motion-reduce:transition-none ${
-                  open
-                    ? "translate-y-0 opacity-100 ease-out"
-                    : "translate-y-5 opacity-0 ease-in"
-                }`}
-              >
-                <span className="w-5 shrink-0 text-caption text-primary">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <span
-                  className={`min-w-0 flex-1 font-heading text-menu leading-[1.15] font-semibold tracking-[-0.05em] uppercase transition-colors duration-300 group-hover:text-primary ${
-                    pathname === link.href ? "text-primary" : "text-foreground"
-                  }`}
-                >
-                  {link.label}
-                </span>
-
-                <ArrowUpRight className="size-5 shrink-0 transition-[color,transform] duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-primary" />
-              </Link>
-            ))}
-          </div>
-
+            ),
+          )}
+        </nav>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Toggle light and dark theme"
+            title="Toggle light and dark theme"
+            className="apex-glass-subtle grid size-10 place-items-center rounded-xl text-page-primary transition hover:border-apex-accent/50"
+          >
+            <Moon size={18} className="dark:hidden" aria-hidden="true" />
+            <Sun size={18} className="hidden dark:block" aria-hidden="true" />
+          </button>
           <Link
             href="/contact"
-            onClick={() => setOpen(false)}
-            style={{
-              transitionDelay: open ? "300ms" : "0ms",
-            }}
-            className={`mt-5 flex items-center justify-between border border-primary px-4 py-3 text-button font-semibold uppercase tracking-widest text-primary transition-[transform,opacity,background-color,color] duration-[400ms] hover:bg-primary hover:text-background motion-reduce:transition-none ${
-              open
-                ? "translate-y-0 opacity-100 ease-out"
-                : "translate-y-5 opacity-0 ease-in"
-            }`}
+            className="hidden min-h-10 items-center rounded-xl bg-apex-accent px-5 font-display text-sm font-bold text-apex-obsidian no-underline shadow-apex-button transition hover:bg-apex-accent-hover md:flex"
           >
-            Make an enquiry
-            <ArrowUpRight size={16} />
+            Enquire Now
           </Link>
-
-          <div className="mt-auto flex items-center justify-between gap-2 pt-5 text-caption tracking-widest text-muted-foreground uppercase">
-            <span>JS Fuel</span>
-            <span>Fueling every journey</span>
-          </div>
+          <button
+            type="button"
+            className="apex-glass-subtle grid size-10 place-items-center rounded-xl text-page-primary lg:hidden"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+          >
+            {mobileOpen ? <X size={21} /> : <Menu size={21} />}
+          </button>
         </div>
-      </nav>
+      </header>
+      {mobileOpen && (
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile navigation"
+          className="apex-glass-menu fixed inset-x-3 top-[84px] z-40 grid max-h-[calc(100dvh-96px)] gap-1 overflow-y-auto rounded-2xl p-4 text-page-primary sm:inset-x-5 lg:hidden"
+        >
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={closeMenus}
+              aria-current={pathname === link.href ? "page" : undefined}
+              className={`rounded-lg px-3 py-2 font-display text-lg font-semibold hover:bg-apex-accent/10 ${pathname === link.href ? "bg-apex-accent/10 text-apex-accent-accessible dark:text-apex-accent" : ""}`}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <div className="grid grid-cols-2 gap-1 border-t border-page-divider pt-2">
+            {fuels.map((fuel) => (
+              <Link
+                key={fuel.id}
+                href={`/fuels#${fuel.id}`}
+                onClick={closeMenus}
+                className="rounded-lg px-3 py-2 text-sm hover:bg-apex-accent/10"
+              >
+                {fuel.name}
+              </Link>
+            ))}
+          </div>
+          <Link
+            href="/contact"
+            onClick={closeMenus}
+            className="mt-2 rounded-xl bg-apex-accent px-4 py-3 text-center font-bold text-apex-obsidian"
+          >
+            Enquire Now
+          </Link>
+        </nav>
+      )}
     </>
   );
 }

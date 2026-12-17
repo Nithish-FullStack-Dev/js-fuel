@@ -1,270 +1,140 @@
-import Image from "next/image";
 import { HeroScene } from "./components/HeroScene";
-import { ImageReveal } from "./components/ImageReveal";
-import { RevealHeading } from "./components/RevealHeading";
 import { FuelShowcase } from "./components/FuelShowcase";
 import { Journey } from "./components/Journey";
-import { AnimatedCounter } from "./components/AnimatedCounter";
-import { WordReveal } from "./components/WordReveal";
 import { ContactForm } from "./components/ContactForm";
 import {
-  ButtonLink,
-  TextLink,
-  SectionLabel,
-  display,
-  eyebrow,
-  muted,
-  section,
-} from "./components/ui";
+  CtaPanel,
+  FaqList,
+  ImagePanel,
+  SectionHeading,
+  ValueGrid,
+} from "./components/ContentSections";
+import { section, eyebrow } from "./components/ui";
 
-const station = "/images/editorial/station-at-dusk.webp";
-const truck = "/images/editorial/distribution-truck.webp";
-const dispenser = "/images/editorial/dispenser-architecture.webp";
-const faqs = [
+const values: [string, string][] = [
   [
-    "Which fuels are featured?",
-    "The JS Fuel concept presents petrol, diesel, CNG and Auto LPG. Availability at a specific station has not been confirmed.",
+    "Clear Fuel Choices",
+    "Petrol, Diesel, CNG and Auto LPG presented together with easy to read product cues.",
   ],
   [
-    "Where can I find a station?",
-    "Verified station locations have not been supplied yet. Send an enquiry if you need information about a particular location.",
+    "Convenient Station Layout",
+    "A considered forecourt designed around straightforward access and customer movement.",
   ],
   [
-    "Can I enquire about a specific fuel?",
-    "Yes. Choose the fuel in the enquiry form and describe what you need so your request can be directed appropriately once enquiry delivery is configured.",
+    "Consistent Visual Identity",
+    "A connected design language from the canopy and signage to the dispenser.",
   ],
   [
-    "Is the station imagery from a live location?",
-    "The editorial imagery presents the station concept. Approved photographs of operating locations should replace it when available.",
+    "Everyday Mobility",
+    "A practical station concept for commuters, travellers and commercial drivers.",
   ],
 ];
 export default function Home() {
   return (
-    <main id="top">
-      <HeroScene />
-      <section id="introduction" className={section}>
-        <div className="site-container">
-          <SectionLabel number="01 /">The idea</SectionLabel>
-          <div className="grid gap-12 md:grid-cols-[1fr_2fr]">
-            <p className={muted + " max-w-xs"}>
-              Built around the everyday journey.
+    <main id="main-content">
+      <div id="top">
+        <HeroScene />
+      </div>
+      <section id="about" className={section}>
+        <div className="mx-auto max-w-[1320px] px-5">
+          <ImagePanel
+            label="About JS Fuel"
+            title="Built around the everyday journey."
+            image="/images/editorial/station-at-dusk.webp"
+            alt="Station canopy and forecourt at dusk"
+            cta={{ label: "Discover Our Approach", href: "/about" }}
+          >
+            <p className="font-display text-xl font-semibold text-page-primary">
+              A clear stop for every kind of movement.
             </p>
-            <div>
-              <WordReveal text="A STOP SHOULD MOVE YOU FORWARD." />
-              <div className="mt-12 flex flex-wrap items-end justify-between gap-8">
-                <p className={muted + " max-w-xl"}>
-                  JS Fuel brings four familiar fuel choices together in one
-                  station identity. The concept connects clear product cues with
-                  a considered canopy and dispenser design.
-                </p>
-                <TextLink href="/about">Discover the approach</TextLink>
-              </div>
-            </div>
-          </div>
-
-          <ImageReveal className="relative md:mt-10 w-full overflow-hidden aspect-[4/3] sm:mt-14 sm:aspect-[4/3] md:mt-16 md:aspect-[16/9] lg:mt-20 lg:aspect-[21/9]">
-            <Image
-              src={truck}
-              alt="Fuel distribution truck in an industrial setting"
-              fill
-              priority={false}
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 100vw"
-              className="object-contain object-center"
-            />
-          </ImageReveal>
-
-          <p className="mt-3 text-right text-caption uppercase tracking-widest text-muted-foreground">
-            Movement / distribution
-          </p>
-        </div>
-      </section>
-      <section id="fuels" className="bg-surface pt-section">
-        <div className="site-container">
-          <SectionLabel number="02 /">Our fuels</SectionLabel>
-          <div className="flex flex-wrap items-end justify-between gap-8">
-            <RevealHeading className={display}>
-              THE RIGHT
-              <br />
-              <em className="not-italic text-primary">ENERGY</em> FOR
-              <br />
-              THE ROAD.
-            </RevealHeading>
-            <p className={muted + " max-w-xs"}>
-              Explore the four fuel options represented across the JS Fuel
+            <p>
+              JS Fuel brings four familiar fuel choices together in one station
+              identity. The concept connects clear product cues with a
+              considered canopy, dispenser design and an easy to understand
               forecourt.
             </p>
-          </div>
-        </div>
-        <FuelShowcase />
-      </section>
-      <section className="relative isolate flex min-h-[750px] items-center overflow-hidden py-section">
-        <Image
-          src={station}
-          alt="Station canopy and dispensers at dusk"
-          fill
-          sizes="100vw"
-          className="-z-20 object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background/95 to-background/35" />
-        <div className="site-container">
-          <span className={eyebrow}>03 / The forecourt</span>
-          <RevealHeading className={display + " my-16"}>
-            MADE FOR
-            <br />
-            <em className="not-italic text-primary">THE MOMENT</em>
-            <br />
-            YOU MOVE.
-          </RevealHeading>
-          <div className="flex flex-wrap items-end justify-between gap-8">
-            <p className="max-w-md text-description leading-relaxed">
-              A visual language from canopy to dispenser helps the station
-              concept feel connected and easy to understand.
+            <p>
+              From the first view of the station to the moment drivers return to
+              the road, each detail is designed to support everyday mobility.
             </p>
-            <ButtonLink href="/experience">Explore the experience</ButtonLink>
-          </div>
+          </ImagePanel>
+        </div>
+      </section>
+      <section id="fuels" className={section}>
+        <div className="mx-auto max-w-[1320px] px-5">
+          <SectionHeading
+            label="Our fuel range"
+            title="Four choices. One clear stop."
+            description="Find the fuel that fits your vehicle and the journey ahead."
+          />
+          <FuelShowcase />
         </div>
       </section>
       <section className={section}>
-        <div className="site-container grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr]">
-          <div>
-            <span className={eyebrow}>04 / At the dispenser</span>
-            <RevealHeading className={display + " mt-12"}>
-              DETAIL IN
-              <br />
-              <em className="not-italic text-primary">EVERY</em> FILL.
-            </RevealHeading>
-            <p className={muted + " my-10 max-w-md"}>
-              Readable choices and familiar controls bring the fuel range
-              together at the point of use.
+        <div className="mx-auto max-w-[1320px] px-5">
+          <ImagePanel
+            reverse
+            label="At the forecourt"
+            title="Designed for a smoother stop."
+            image="/images/editorial/dispenser-architecture.webp"
+            alt="Fuel dispensers beneath the station canopy"
+            cta={{ label: "Explore the Experience", href: "/experience" }}
+          >
+            <p>
+              From canopy design and signage to dispenser details, the JS Fuel
+              concept presents a coherent place to refuel and continue.
             </p>
-            <TextLink href="/experience#dispenser">See the details</TextLink>
-          </div>
-          <ImageReveal className="relative aspect-[4/5] max-h-[750px] min-h-96">
-            <Image
-              src={dispenser}
-              alt="Fuel dispenser architecture beneath a canopy"
-              fill
-              sizes="(max-width: 1024px) 100vw, 55vw"
-              className="object-cover"
-            />
-          </ImageReveal>
+          </ImagePanel>
         </div>
       </section>
       <Journey />
-      <section className={section + " bg-surface"}>
-        <div className="site-container">
-          <SectionLabel number="05 /">What defines the concept</SectionLabel>
-          <RevealHeading className={display + " mb-16"}>
-            DESIGNED TO
-            <br />
-            <em className="not-italic text-primary">KEEP GOING.</em>
-          </RevealHeading>
-          <div className="border-t border-border">
-            {[
-              [
-                "01",
-                "Choice at a glance",
-                "Petrol, diesel, CNG and Auto LPG presented together.",
-              ],
-              [
-                "02",
-                "A considered stop",
-                "A station layout and visual identity designed around clear movement.",
-              ],
-              [
-                "03",
-                "Consistency in detail",
-                "A connected visual language from canopy signage to the dispenser.",
-              ],
-            ].map(([n, title, copy]) => (
-              <article
-                key={n}
-                className="grid gap-3 border-b border-border py-8 transition-[padding,color] hover:pl-3 hover:text-primary sm:grid-cols-[4rem_1fr_1fr]"
-              >
-                <span className="text-meta font-bold text-primary">{n}</span>
-                <h3 className="font-heading text-heading-h3 font-medium tracking-tight">
-                  {title}
-                </h3>
-                <p className={muted + " max-w-sm"}>{copy}</p>
-              </article>
-            ))}
+      <section className={section}>
+        <div className="mx-auto max-w-[1320px] px-5">
+          <SectionHeading
+            label="Why JS Fuel"
+            title="Thought through at every turn."
+            description="Practical ideas that make the station experience easy to recognise and use."
+          />
+          <ValueGrid items={values} />
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <div className="apex-glass-surface apex-glass-statistic rounded-2xl p-6">
+              <strong className="apex-counter font-display text-5xl font-extrabold text-apex-accent-accessible dark:text-apex-accent">
+                04
+              </strong>
+              <p className="mt-2 font-mono text-xs uppercase tracking-wider text-page-secondary">
+                Fuel choices
+              </p>
+            </div>
+            <div className="apex-glass-surface apex-glass-statistic rounded-2xl p-6">
+              <strong className="apex-counter font-display text-5xl font-extrabold text-apex-accent-accessible dark:text-apex-accent">
+                01
+              </strong>
+              <p className="mt-2 font-mono text-xs uppercase tracking-wider text-page-secondary">
+                Connected station concept
+              </p>
+            </div>
           </div>
         </div>
       </section>
       <section className={section}>
-        <div className="site-container grid gap-12 md:grid-cols-2">
-          <div>
-            <span className={eyebrow}>06 / At a glance</span>
-            <h2 className={display + " mt-10"}>
-              ONE
-              <br />
-              <em className="not-italic text-primary">IDENTITY.</em>
-            </h2>
-          </div>
-          <div className="grid grid-cols-2 gap-6 border-t border-border pt-7">
-            <div>
-              <AnimatedCounter end={4} />
-              <p className="mt-3 text-meta font-bold uppercase tracking-widest">
-                Fuel choices
-              </p>
-            </div>
-            <div>
-              <AnimatedCounter end={1} />
-              <p className="mt-3 text-meta font-bold uppercase tracking-widest">
-                Station concept
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className={section + " bg-surface"}>
-        <div className="site-container grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
-          <div>
-            <span className={eyebrow}>Questions</span>
-            <h2 className={display + " mt-8"}>
-              GOOD TO
-              <br />
-              <em className="not-italic text-primary">KNOW.</em>
-            </h2>
-          </div>
-          <div className="border-t border-border">
-            {faqs.map(([question, answer], i) => (
-              <details
-                key={question}
-                className="group border-b border-border py-6"
-              >
-                <summary className="flex list-none items-center justify-between gap-6 font-heading text-heading-h4 font-medium [&::-webkit-details-marker]:hidden">
-                  <span>
-                    <span className="mr-5 text-meta text-primary">
-                      0{i + 1}
-                    </span>
-                    {question}
-                  </span>
-                  <span className="text-primary transition-transform group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className={muted + " max-w-xl pt-5 pl-9"}>{answer}</p>
-              </details>
-            ))}
-          </div>
+        <div className="mx-auto max-w-[1320px] px-5">
+          <SectionHeading
+            label="Frequently asked questions"
+            title="Good to know."
+          />
+          <FaqList />
         </div>
       </section>
       <section id="contact" className={section}>
-        <div className="site-container grid gap-14 lg:grid-cols-[.8fr_1.2fr]">
+        <div className="mx-auto grid max-w-[1320px] gap-8 px-5 lg:grid-cols-[.75fr_1.25fr] lg:gap-12">
           <div>
-            <span className={eyebrow}>07 / Your next move</span>
-            <h2 className={display + " mt-8"}>
-              LET’S
-              <br />
-              <em className="not-italic text-primary">TALK.</em>
+            <span className={eyebrow}>Business enquiries</span>
+            <h2 className="mt-3 font-display text-[clamp(2.2rem,4vw,4.5rem)] font-bold leading-[1.08] tracking-[-.045em] text-page-primary">
+              Let’s move forward together.
             </h2>
-            <p className={muted + " mt-8 max-w-sm"}>
-              Have a question about the fuel range or station concept? Send the
-              details of your enquiry.
-            </p>
-            <p className="mt-6 text-description text-muted-foreground">
-              Verified phone and email details are pending.
+            <p className="mt-5 max-w-md text-page-secondary">
+              Have a question about the fuel range or station concept? Tell us
+              what you need and the JS Fuel team will review your enquiry.
             </p>
           </div>
           <ContactForm />

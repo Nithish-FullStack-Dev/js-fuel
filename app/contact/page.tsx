@@ -1,44 +1,12 @@
 import type { Metadata } from "next";
 import { PageHero } from "../components/PageHero";
 import { ContactForm } from "../components/ContactForm";
-import { display, eyebrow, muted, section } from "../components/ui";
-export const metadata: Metadata = { title: "Contact" };
+import { section, display, eyebrow } from "../components/ui";
+export const metadata: Metadata = { title: "Contact Us" };
 export default function ContactPage() {
-  return (
-    <main id="top">
-      <PageHero
-        label="04 / CONTACT"
-        title="THE NEXT"
-        accent="CONVERSATION."
-        description="Ask about the fuel range, station concept or business opportunities."
-        image="/images/editorial/distribution-truck.webp"
-        alt="Fuel logistics facility"
-      />
-      <section className={section}>
-        <div className="site-container grid gap-14 lg:grid-cols-[.8fr_1.2fr]">
-          <div>
-            <span className={eyebrow}>Get in touch</span>
-            <h2 className={display + " mt-8"}>
-              LET’S
-              <br />
-              <em className="not-italic text-primary">TALK.</em>
-            </h2>
-            <p className={muted + " mt-8 max-w-md"}>
-              Share your question and choose the product or subject that fits.
-              Verified public phone and email details have not yet been
-              provided.
-            </p>
-            <div className="mt-10 border-t border-border pt-5">
-              <strong className="text-description">Contact information pending</strong>
-              <p className={muted + " mt-2"}>
-                Enquiry delivery will be available after a secure endpoint is
-                configured.
-              </p>
-            </div>
-          </div>
-          <ContactForm />
-        </div>
-      </section>
-    </main>
-  );
+  return <main id="main-content"><div id="top"><PageHero label="Contact JS Fuel" title="Let's start a" accent="conversation." description="Ask about the fuel range, station concept or business opportunities." image="/images/editorial/distribution-truck.webp" alt="Fuel distribution truck" /></div>
+    <section className={section}><div className="mx-auto grid max-w-[1320px] gap-8 px-5 lg:grid-cols-[.75fr_1.25fr] lg:gap-12">
+      <div><span className={eyebrow}>Business enquiries</span><h2 className={display+" mt-3"}>Tell us what you need.</h2><p className="mt-5 text-page-secondary">Share your question and choose the product or subject that fits. We will review your enquiry and respond through the contact information you provide.</p></div><ContactForm />
+    </div></section>
+  </main>;
 }

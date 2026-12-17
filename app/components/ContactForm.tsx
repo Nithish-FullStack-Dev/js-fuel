@@ -150,10 +150,8 @@ function validate(data: Fields): Errors {
   return errors;
 }
 
-const input =
-  "mt-2 w-full border border-border bg-background px-4 py-3 text-description text-foreground outline-none transition-[border-color,box-shadow] focus:border-primary focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/70 aria-invalid:border-red-500 disabled:cursor-not-allowed disabled:opacity-60";
-
-const errorClass = "mt-1 block text-meta text-red-500";
+const input = "apex-glass-input mt-2 block min-h-12 w-full rounded-xl border border-page-divider px-4 py-3 text-base text-page-primary outline-none placeholder:text-page-muted focus:outline-none aria-invalid:border-red-600 disabled:cursor-not-allowed disabled:opacity-60";
+const errorClass = "mt-1 block text-xs text-red-700 dark:text-red-400";
 
 export function ContactForm() {
   const [data, setData] = useState<Fields>(empty);
@@ -351,10 +349,10 @@ export function ContactForm() {
     maxLength = 160,
     autoComplete = "off",
   ) => (
-    <label className="block min-w-0 text-label font-semibold" key={key}>
+    <label className="block min-w-0 text-sm font-semibold text-page-primary" key={key}>
       {label}
 
-      {required && <span className="text-primary"> *</span>}
+      {required && <span className="text-apex-accent-accessible dark:text-apex-accent"> *</span>}
 
       <input
         className={input}
@@ -387,7 +385,7 @@ export function ContactForm() {
       onSubmit={submit}
       noValidate
       aria-busy={pending}
-      className="min-w-0 border-t border-primary pt-6"
+      className="apex-glass-surface apex-glass-elevated rounded-3xl p-5 text-page-primary md:p-8 lg:p-10"
     >
       {/* Spam protection */}
       <div className="hidden" aria-hidden="true">
@@ -402,16 +400,16 @@ export function ContactForm() {
 
       <span className={eyebrow}>Business enquiry</span>
 
-      <h3 className="mt-3 font-heading text-heading-h3 font-semibold tracking-tight">
+      <h3 className="mt-3 font-display text-[clamp(1.5rem,2vw,2rem)] font-bold leading-tight">
         Tell us what you need.
       </h3>
 
-      <p className="mt-3 text-description leading-relaxed text-muted-foreground">
+      <p className="mt-3 text-page-muted">
         Fields marked * are required. Submit your enquiry and our team will get
         in touch with you.
       </p>
 
-      <div className="mt-8 grid gap-6 sm:grid-cols-2">
+      <div className="mt-8 grid gap-5 sm:grid-cols-2">
         {field("name", "Full name", true, "text", "Your name", 100, "name")}
 
         {field(
@@ -444,8 +442,8 @@ export function ContactForm() {
           "organization",
         )}
 
-        <label className="block min-w-0 text-label font-semibold">
-          Product or service <span className="text-primary">*</span>
+        <label className="block min-w-0 text-sm font-semibold text-page-primary">
+          Product or service <span className="text-apex-accent-accessible dark:text-apex-accent">*</span>
           <select
             name="interest"
             className={input}
@@ -457,7 +455,7 @@ export function ContactForm() {
             aria-invalid={!!errors.interest}
             aria-describedby={errors.interest ? "interest-error" : undefined}
           >
-            <option value="" className="bg-background text-foreground">
+            <option value="" className="bg-page text-page-primary">
               Select an option
             </option>
 
@@ -465,7 +463,7 @@ export function ContactForm() {
               <option
                 key={interest}
                 value={interest}
-                className="bg-background text-foreground"
+                className="bg-page text-page-primary"
               >
                 {interest}
               </option>
@@ -481,8 +479,8 @@ export function ContactForm() {
         {field("subject", "Subject", true, "text", "How can we help?", 150)}
       </div>
 
-      <label className="mt-6 block text-label font-semibold">
-        Message <span className="text-primary">*</span>
+      <label className="mt-6 block text-sm font-semibold text-page-primary">
+        Message <span className="text-apex-accent-accessible dark:text-apex-accent">*</span>
         <textarea
           className={input + " min-h-36 resize-y"}
           name="message"
@@ -516,10 +514,7 @@ export function ContactForm() {
         <p
           role="status"
           aria-live="polite"
-          className={
-            "max-w-md break-words text-description " +
-            (status?.ok ? "text-foreground" : "text-red-500")
-          }
+          className={"max-w-md break-words text-sm " + (status?.ok ? "text-green-800 dark:text-green-300" : "text-red-700 dark:text-red-400")}
         >
           {status?.text}
         </p>

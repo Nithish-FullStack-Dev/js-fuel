@@ -3,18 +3,15 @@ import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 export const eyebrow =
-  "text-eyebrow font-bold uppercase tracking-[.22em] text-primary";
-const displayBase =
-  "font-heading font-semibold uppercase leading-[1.05] tracking-[-.065em] text-heading";
-export const display = displayBase + " text-heading-h2";
-export const pageTitle = displayBase + " text-heading-h1";
-export const section = "py-section";
-export const muted = "text-description text-muted-foreground leading-[1.75]";
+  "font-mono text-[11px] font-semibold uppercase tracking-[.18em] text-apex-accent-accessible dark:text-apex-accent";
+export const display =
+  "font-display text-[clamp(2.2rem,4vw,4.5rem)] font-bold leading-[1.08] tracking-[-.045em] text-page-primary";
+export const section = "md:py-12 py-8";
+export const muted = "text-base leading-7 text-page-muted";
 export const button =
-  "inline-flex min-h-13 items-center justify-between gap-8 bg-button px-5 py-3 text-button font-bold uppercase tracking-[.12em] text-button-foreground transition-[background,transform] duration-300 hover:-translate-y-1 hover:bg-foreground focus-visible:-translate-y-1";
+  "inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-apex-accent px-6 py-3 font-display text-sm font-bold text-apex-obsidian shadow-apex-button transition hover:-translate-y-0.5 hover:bg-apex-accent-hover focus-visible:outline-apex-accent motion-reduce:transition-none";
 export const textLink =
-  "inline-flex items-center gap-5 border-b border-primary pb-2 text-button font-bold uppercase tracking-[.12em] text-primary transition-[gap] hover:gap-8";
-
+  "inline-flex items-center gap-2 border-b border-apex-accent pb-1 font-display text-sm font-bold text-apex-accent-accessible transition hover:gap-3 dark:text-apex-accent";
 export function ButtonLink({
   href,
   children,
@@ -25,7 +22,7 @@ export function ButtonLink({
   return (
     <Link className={button} href={href}>
       {children}
-      <ArrowUpRight size={18} aria-hidden="true" />
+      <ArrowUpRight size={17} aria-hidden="true" />
     </Link>
   );
 }
@@ -51,10 +48,8 @@ export function SectionLabel({
   children: ReactNode;
 }) {
   return (
-    <div className="mb-12 flex flex-wrap justify-between gap-4 border-t border-border pt-4">
-      <span className={eyebrow}>
-        {number} {children}
-      </span>
-    </div>
+    <span className={eyebrow}>
+      {number} {children}
+    </span>
   );
 }

@@ -1,99 +1,22 @@
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
-import { display, eyebrow } from "./ui";
-import Image from "next/image";
+import { Brand } from "./SiteHeader";
+import { eyebrow } from "./ui";
 
 export function SiteFooter() {
-  return (
-    <footer className="bg-surface px-gutter pt-20 text-foreground">
-      <div className="site-container">
-        <div className="flex items-start justify-between gap-6 border-b border-border pb-16">
-          <div>
-            <span className={eyebrow}>Keep moving</span>
-            <h2 className={display + " mt-6"}>
-              FUEL THE
-              <br />
-              <em className="not-italic text-primary">NEXT MOVE.</em>
-            </h2>
-          </div>
-          <a
-            href="#top"
-            aria-label="Back to top"
-            className="grid size-12 shrink-0 place-items-center border border-border transition-colors hover:border-primary hover:text-primary"
-          >
-            <ArrowUp size={20} />
-          </a>
-        </div>
-        <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <Image
-              src="/images/logo-white.png"
-              alt="Js fuel"
-              width={180}
-              height={60}
-              className="h-10 w-auto object-contain md:h-14"
-              priority
-            />
-            <p className="mt-4 max-w-55 text-description leading-relaxed text-muted-foreground">
-              Petrol · Diesel · CNG · Auto LPG
-            </p>
-          </div>
-          <div>
-            <h3 className={eyebrow}>Explore</h3>
-            <div className="mt-6 grid gap-3 text-heading">
-              {[
-                ["About", "/about"],
-                ["Fuels", "/fuels"],
-                ["Experience", "/experience"],
-                ["Contact", "/contact"],
-              ].map(([label, href]) => (
-                <Link
-                  className="w-fit transition-colors hover:text-primary"
-                  key={href}
-                  href={href}
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h3 className={eyebrow}>Fuel range</h3>
-            <div className="mt-6 grid gap-3 text-heading">
-              {[
-                ["Petrol", "petrol"],
-                ["Diesel", "diesel"],
-                ["CNG", "cng"],
-                ["Auto LPG", "lpg"],
-              ].map(([label, id]) => (
-                <Link
-                  className="w-fit transition-colors hover:text-primary"
-                  key={id}
-                  href={"/fuels#" + id}
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h3 className={eyebrow}>Enquiries</h3>
-            <Link
-              href="/contact"
-              className="mt-6 inline-flex items-center gap-2 border-b border-primary pb-2 text-nav text-primary"
-            >
-              Start a conversation <ArrowUpRight size={16} />
-            </Link>
-            <p className="mt-5 text-description leading-relaxed text-muted-foreground">
-              Direct contact details will be listed when verified.
-            </p>
-          </div>
-        </div>
-        <div className="flex flex-wrap justify-between gap-3 border-t border-border py-6 text-caption uppercase tracking-widest text-muted-foreground">
-          <span>© JS Fuel</span>
-          <span>Station concept and fuel range</span>
-        </div>
+  return <footer className="apex-glass-surface apex-glass-footer relative mx-3 mb-3 rounded-3xl text-page-primary sm:mx-5">
+    <div className="mx-auto max-w-[1400px] px-6 pt-14 md:px-10 md:pt-20">
+      <div className="flex flex-wrap items-start justify-between gap-8 border-b border-page-divider pb-10">
+        <div><span className={eyebrow}>Keep moving</span><h2 className="mt-3 max-w-2xl font-display text-[clamp(2.2rem,4vw,4rem)] font-bold leading-tight tracking-[-.04em]">Fuel the next move.</h2></div>
+        <a href="#top" aria-label="Back to top" className="apex-glass-surface apex-glass-subtle inline-flex items-center gap-2 rounded-xl px-4 py-2 font-semibold transition hover:border-apex-accent/50">Back to Top <ArrowUp size={16} /></a>
       </div>
-    </footer>
-  );
+      <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.2fr]">
+        <div><Brand /><p className="mt-5 max-w-xs text-page-secondary">Four fuel choices in one considered forecourt concept, designed around everyday mobility.</p></div>
+        <div><h3 className={eyebrow}>Quick Links</h3><nav aria-label="Footer navigation" className="mt-5 grid gap-2 text-page-secondary">{[["Home","/"],["About Us","/about"],["Fuels","/fuels"],["Experience","/experience"],["Contact Us","/contact"]].map(([label,href])=><Link key={href} href={href} className="w-fit transition hover:text-apex-accent-accessible dark:hover:text-apex-accent">{label}</Link>)}</nav></div>
+        <div><h3 className={eyebrow}>Fuel Range</h3><nav aria-label="Fuel range" className="mt-5 grid gap-2 text-page-secondary">{[["Petrol","petrol"],["Diesel","diesel"],["CNG","cng"],["Auto LPG","lpg"]].map(([label,id])=><Link key={id} href={`/fuels#${id}`} className="w-fit transition hover:text-apex-accent-accessible dark:hover:text-apex-accent">{label}</Link>)}</nav></div>
+        <div><h3 className={eyebrow}>Enquiries</h3><p className="mt-5 text-page-secondary">Ask us about the fuel range or station concept.</p><Link href="/contact" className="mt-4 inline-flex items-center gap-1 font-bold text-apex-accent-accessible dark:text-apex-accent">Start an enquiry <ArrowUpRight size={16} /></Link></div>
+      </div>
+      <div className="flex flex-wrap justify-between gap-2 border-t border-page-divider py-5 font-mono text-xs text-page-muted"><span>© 2026 JS Fuel. All rights reserved.</span><span>Part of the Apex Group family</span></div>
+    </div>
+  </footer>;
 }

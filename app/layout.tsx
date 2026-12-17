@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
-import { PageTransition } from "./components/PageTransition";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,13 +15,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try{var choice=localStorage.getItem("js-fuel-theme");var dark=choice?choice==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",dark)}catch(e){document.documentElement.classList.toggle("dark",matchMedia("(prefers-color-scheme: dark)").matches)}` }} />
+      </head>
       <body>
-        {/* <PageTransition> */}
-        <SiteHeader />
-        {children}
-        <SiteFooter />
-        {/* </PageTransition> */}
+        <div className="apex-ambient-background" aria-hidden="true" />
+        <div className="relative z-10">
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </div>
       </body>
     </html>
   );
